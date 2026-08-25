@@ -5,10 +5,12 @@ import {
   StatePageWrapper, StateCard, StateIcon, StateTitle, StateMessage, HomeButton
 } from '../../components/survey/Survey.styles.jsx';
 import { useSurvey } from '../../hooks/useSurveys.js';
+import { useIncompleteProfile } from '../../hooks/useIncompleteProfile';
 import AuthContext, { getCsrfToken } from '../../context/AuthContext';
 import SurveyForm from './SurveyForm';
 import SurveyAlreadyResponded from './SurveyAlreadyResponded';
 import SurveyResponseLimitReached from './SurveyResponseLimitReached';
+import SurveyThankYou from './SurveyThankYou';
 import { useTranslation } from '../../i18n/LanguageContext';
 
 // ─── Verificação se o usuário já respondeu ────────────────────────────────────
@@ -50,9 +52,11 @@ const Survey = () => {
   const navigate    = useNavigate();
   const location    = useLocation();
   const { user }    = useContext(AuthContext);
+  const profileStatus = useIncompleteProfile();
   const accessToken = new URLSearchParams(location.search).get('accessToken');
 
   const [hasResponded,         setHasResponded]         = useState(false);
+  const [justSubmitted,        setJustSubmitted]        = useState(false);
   const [responseLimitReached, setResponseLimitReached] = useState(false);
   const [isChecking,           setIsChecking]           = useState(true);
 
@@ -124,7 +128,29 @@ const Survey = () => {
     );
   }
 
+  // Bloqueamos antes de dejar pasar a alguien con el perfil demográfico
+  // incompleto (género, teléfono) — de lo contrario, esas encuestas quedan
+  // registradas sin esos datos y los porcentajes por género en los
+  // resultados dejan de sumar 100%.
+  if (profileStatus.needsBasicInfo) {
+    return (
+      <StatePageWrapper>
+        <StateCard>
+          <StateIcon $bg="linear-gradient(135deg,#5B4FE9,#7C3AED)" $shadow="0 8px 24px rgba(91,79,233,0.3)">📝</StateIcon>
+          <StateTitle>{t('survey.profileRequiredTitle')}</StateTitle>
+          <StateMessage>{t('survey.profileRequiredMessage')}</StateMessage>
+          <HomeButton onClick={() => navigate('/profile')}>{t('survey.goProfile')}</HomeButton>
+        </StateCard>
+      </StatePageWrapper>
+    );
+  }
+
   if (responseLimitReached) return <SurveyResponseLimitReached />;
+  // justSubmitted (acabas de enviar) tiene que evaluarse antes que hasResponded
+  // (ya habías enviado en otra visita) — de lo contrario, la respuesta exitosa
+  // de ahora mismo caería en la página equivocada ("ya participaste" en vez
+  // de "gracias por participar").
+  if (justSubmitted)        return <SurveyThankYou />;
   if (hasResponded)         return <SurveyAlreadyResponded />;
 
   const now            = new Date();
@@ -151,7 +177,7 @@ const Survey = () => {
       survey={survey}
       accessToken={accessToken}
       userId={user.userId}
-      onResponseSuccess={() => setHasResponded(true)}
+      onResponseSuccess={() => setJustSubmitted(true)}
       onResponseError={(err) => {
         const msg = typeof err === 'string' ? err : err?.message || '';
         if (msg.includes('already responded') || msg.includes('ALREADY_RESPONDED')) {

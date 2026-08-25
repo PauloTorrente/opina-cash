@@ -6,13 +6,19 @@ export function useIncompleteProfile() {
 
   return useMemo(() => {
     if (!user) return { needsBasicInfo: false, missingFieldsCount: 0 };
-    
-    // Agora só validamos o phone_number
+
+    // Campos mínimos para que las respuestas demográficas (género, etc.)
+    // no queden incompletas en los resultados — sin esto, alguien podía
+    // responder encuestas sin declarar sexo/teléfono y los porcentajes
+    // por género dejaban de sumar 100%.
     const hasPhoneNumber = !!user.phone_number?.trim();
-    
+    const hasGender      = !!user.gender?.trim();
+
+    const missingFieldsCount = [hasPhoneNumber, hasGender].filter((has) => !has).length;
+
     return {
-      needsBasicInfo: !hasPhoneNumber,
-      missingFieldsCount: hasPhoneNumber ? 0 : 1
+      needsBasicInfo: missingFieldsCount > 0,
+      missingFieldsCount
     };
   }, [user]);
 }

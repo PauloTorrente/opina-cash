@@ -55,6 +55,29 @@ const StatValue = styled.span`
   color: #1a1a1a; // Dark color for the value
 `;
 
+// Una fila del desglose: opción de respuesta + su porcentaje sobre el total
+// de esa pregunta (no el total de encuestados — preguntas condicionales u
+// omitidas tienen menos respuestas que el total de la encuesta).
+const BreakdownRow = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  font-size: 0.92rem;
+  color: #374151;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid #eef0f4;
+  }
+`;
+
+const BreakdownPct = styled.span`
+  font-weight: 700;
+  color: #6c63ff;
+  white-space: nowrap;
+`;
+
 const StatisticsSection = ({ responses }) => {
   const { t } = useTranslation();
   // Calculate total responses
@@ -69,15 +92,23 @@ const StatisticsSection = ({ responses }) => {
     return acc;
   }, {});
 
-  // Find the most common answer for each question
-  const mostCommonAnswers = Object.keys(responsesByQuestion).map(question => {
+  // Para cada pregunta, el porcentaje de cada respuesta distinta (ej: qué
+  // % dijo "Sí" y qué % dijo "No") — no solo la más común, todas.
+  const breakdownByQuestion = Object.keys(responsesByQuestion).map(question => {
     const answers = responsesByQuestion[question];
     const answerCounts = answers.reduce((acc, answer) => {
-      acc[answer] = (acc[answer] || 0) + 1; // Count the occurrences of each answer
+      acc[answer] = (acc[answer] || 0) + 1;
       return acc;
     }, {});
-    const mostCommon = Object.keys(answerCounts).reduce((a, b) => answerCounts[a] > answerCounts[b] ? a : b); // Get the most common answer
-    return { question, mostCommon }; // Return the question and the most common answer
+    const totalForQuestion = answers.length;
+    const breakdown = Object.entries(answerCounts)
+      .map(([answer, count]) => ({
+        answer,
+        count,
+        percentage: totalForQuestion > 0 ? Math.round((count / totalForQuestion) * 100) : 0,
+      }))
+      .sort((a, b) => b.count - a.count);
+    return { question, breakdown };
   });
 
   return (
@@ -93,15 +124,20 @@ const StatisticsSection = ({ responses }) => {
         <StatValue>{totalResponses}</StatValue> {/* Display total responses */}
       </StatItem>
 
-      {/* Render the most common answers for each question */}
-      {mostCommonAnswers.map((item, index) => (
-        <StatItem key={index} variants={itemVariants}> {/* Animation for each stat item */}
-          <StatLabel>{t('statisticsSection.mostCommonAnswer', { question: item.question })}</StatLabel> {/* Label for the most common answer */}
-          <StatValue>{item.mostCommon}</StatValue> {/* Display the most common answer */}
+      {/* Desglose por porcentaje de cada respuesta, para todas las preguntas */}
+      {breakdownByQuestion.map((item, index) => (
+        <StatItem key={index} variants={itemVariants}>
+          <StatLabel>{t('statisticsSection.breakdownFor', { question: item.question })}</StatLabel>
+          {item.breakdown.map((entry) => (
+            <BreakdownRow key={entry.answer}>
+              <span>{entry.answer}</span>
+              <BreakdownPct>{entry.percentage}% ({entry.count})</BreakdownPct>
+            </BreakdownRow>
+          ))}
         </StatItem>
       ))}
     </Container>
   );
 };
 
-export default StatisticsSection; 
+export default StatisticsSection;

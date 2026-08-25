@@ -317,11 +317,10 @@ const SurveyQuestion = ({
               // PROBLEMA 2: usar label de escala se disponível
               const displayLabel = scaleLabels ? (scaleLabels[option] ?? option) : option;
               return (
-                <OptionalItem key={idx} $selected={selected} $disabled={!canSel}
-                  onClick={() => canSel && handleOptionWithLimit(option)}>
+                <OptionalItem key={idx} $selected={selected} $disabled={!canSel}>
                   {isMultipleSelection
-                    ? <StyledCheckbox type="checkbox" checked={selected} readOnly disabled={!canSel} />
-                    : <RadioInput type="radio" name={`q-${question.questionId}`} checked={selected} readOnly />
+                    ? <StyledCheckbox type="checkbox" checked={selected} onChange={() => handleOptionWithLimit(option)} disabled={!canSel} />
+                    : <RadioInput type="radio" name={`q-${question.questionId}`} checked={selected} onChange={() => handleOptionWithLimit(option)} />
                   }
                   <OptionLabel $selected={selected} $disabled={!canSel}>
                     {displayLabel}
@@ -337,11 +336,10 @@ const SurveyQuestion = ({
               const canSelOther   = canSelectMore('other');
               return (
                 <>
-                  <OptionalItem $selected={otherSelected} $disabled={!canSelOther && !otherSelected}
-                    onClick={() => (canSelOther || otherSelected) && handleOptionWithLimit('other')}>
+                  <OptionalItem $selected={otherSelected} $disabled={!canSelOther && !otherSelected}>
                     {isMultipleSelection
-                      ? <StyledCheckbox type="checkbox" checked={otherSelected} readOnly disabled={!canSelOther && !otherSelected} />
-                      : <RadioInput type="radio" name={`q-${question.questionId}`} checked={otherSelected} readOnly />
+                      ? <StyledCheckbox type="checkbox" checked={otherSelected} onChange={() => handleOptionWithLimit('other')} disabled={!canSelOther && !otherSelected} />
+                      : <RadioInput type="radio" name={`q-${question.questionId}`} checked={otherSelected} onChange={() => handleOptionWithLimit('other')} />
                     }
                     <OptionLabel $selected={otherSelected}>{otherOptionText}</OptionLabel>
                   </OptionalItem>

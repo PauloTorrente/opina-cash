@@ -38,7 +38,7 @@ const ptBR = {
     registerHere: 'Cadastre-se aqui',
     errors: {
       incorrectCredentials: 'O e-mail ou a senha estão incorretos.',
-      unconfirmedEmail: 'Por favor, confirme seu e-mail antes de fazer login.',
+      unconfirmedEmail: 'Você ainda não confirmou sua conta. Verifique a caixa de entrada (e o spam) do e-mail usado no cadastro e clique no link de confirmação antes de fazer login.',
       generic: 'Erro ao fazer login. Por favor, tente novamente mais tarde.',
     },
   },
@@ -151,6 +151,9 @@ const ptBR = {
     authRequiredTitle: 'Autenticação necessária',
     authRequiredMessage: 'Você precisa fazer login para responder esta pesquisa.',
     goLogin: '→ Entrar',
+    profileRequiredTitle: 'Complete seu perfil',
+    profileRequiredMessage: 'Antes de responder pesquisas precisamos de alguns dados básicos seus (gênero, telefone). Isso garante resultados mais precisos para todos.',
+    goProfile: '→ Completar meu perfil',
     expiredTitle: 'Pesquisa expirada',
     expiredMessage: 'Esta pesquisa expirou em {{date}}.',
   },
@@ -324,6 +327,7 @@ const ptBR = {
     title: 'Estatísticas',
     totalResponses: 'Total de respostas:',
     mostCommonAnswer: 'Resposta mais comum para "{{question}}":',
+    breakdownFor: 'Detalhamento das respostas para "{{question}}"',
   },
   profile: {
     sections: {

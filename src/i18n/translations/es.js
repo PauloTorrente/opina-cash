@@ -39,7 +39,7 @@ const es = {
     registerHere: 'Regístrate aquí',
     errors: {
       incorrectCredentials: 'El correo electrónico o la contraseña son incorrectos.',
-      unconfirmedEmail: 'Por favor, confirma tu correo electrónico antes de iniciar sesión.',
+      unconfirmedEmail: 'Todavía no confirmaste tu cuenta. Revisa la bandeja de entrada (y spam) del correo con el que te registraste, y haz clic en el enlace de confirmación antes de iniciar sesión.',
       generic: 'Error al iniciar sesión. Por favor, inténtalo de nuevo más tarde.',
     },
   },
@@ -152,6 +152,9 @@ const es = {
     authRequiredTitle: 'Autenticación requerida',
     authRequiredMessage: 'Debes iniciar sesión para responder esta encuesta.',
     goLogin: '→ Iniciar sesión',
+    profileRequiredTitle: 'Completa tu perfil',
+    profileRequiredMessage: 'Antes de responder encuestas necesitamos algunos datos básicos tuyos (género, teléfono). Así garantizamos resultados más precisos para todos.',
+    goProfile: '→ Completar mi perfil',
     expiredTitle: 'Encuesta expirada',
     expiredMessage: 'Esta encuesta expiró el {{date}}.',
   },
@@ -325,6 +328,7 @@ const es = {
     title: 'Estadísticas',
     totalResponses: 'Total de respuestas:',
     mostCommonAnswer: 'Respuesta más común para "{{question}}":',
+    breakdownFor: 'Desglose de respuestas para "{{question}}"',
   },
   profile: {
     sections: {

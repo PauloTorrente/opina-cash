@@ -321,8 +321,11 @@ export const SelectionLimitInfo = styled.div`
 
 export const OptionsContainer = styled.div`
   display: flex;
-  flex-direction: column;
+  flex-direction: ${({ $horizontal }) => $horizontal ? 'row' : 'column'};
   gap: 8px;
+  ${({ $horizontal }) => $horizontal && `
+    align-items: stretch;
+  `}
 `;
 
 export const OptionalItem = styled.label`
@@ -350,6 +353,18 @@ export const OptionalItem = styled.label`
       background: ${({ $selected }) => $selected ? C.brand + '0D' : C.brand + '06'};
     }
   }
+
+  /* Scale questions (1-5): side by side instead of stacked, so answering
+     "muy insatisfecho...muy satisfecho" reads left-to-right like the
+     scale it represents, instead of top-to-bottom like an unrelated list. */
+  ${({ $compact }) => $compact && `
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 4px;
+    text-align: center;
+  `}
 `;
 
 export const OptionLabel = styled.span`
@@ -358,6 +373,12 @@ export const OptionLabel = styled.span`
   font-weight: ${({ $selected }) => $selected ? '600' : '400'};
   flex: 1;
   line-height: 1.45;
+
+  ${({ $compact }) => $compact && `
+    font-size: 0.78rem;
+    flex: none;
+    line-height: 1.25;
+  `}
 `;
 
 export const DisabledHint = styled.span`

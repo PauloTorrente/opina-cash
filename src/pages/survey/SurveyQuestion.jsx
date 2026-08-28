@@ -16,6 +16,20 @@ import { useTranslation } from '../../i18n/LanguageContext';
 // O idioma da pergunta é detectado pelo pronome "você/voce" (exclusivo do
 // PT-BR) — sem isso, perguntas em português recebiam rótulos automáticos
 // em espanhol, misturando os dois idiomas na mesma pergunta.
+// A 1-N rating scale ("1 Muy insatisfecho", "2 Insatisfecho", ... "5 Muy
+// satisfecho") reads better left-to-right than as a vertical list — the
+// order IS the scale, so horizontal makes that visible instead of just
+// implied by position in a stack. Single-select only: a horizontal row
+// of checkboxes for a multi-select question would be misleading (checking
+// "1" and "3" side by side doesn't read as "in between" the way a single
+// selection moving along the row does).
+const isHorizontalScaleQuestion = (question, isMultipleSelection, hasOtherOption) => {
+  if (question.type !== 'multiple' || isMultipleSelection || hasOtherOption) return false;
+  const opts = question.options || [];
+  if (opts.length < 3 || opts.length > 5) return false;
+  return opts.every((o, i) => new RegExp(`^${i + 1}\\b`).test(String(o).trim()));
+};
+
 const detectScaleLabels = (question) => {
   const text = (question.question || '').toLowerCase();
   const opts  = question.options || [];
@@ -214,6 +228,7 @@ const SurveyQuestion = ({
 
   // PROBLEMA 2: labels de escala
   const scaleLabels = detectScaleLabels(question);
+  const horizontalScale = isHorizontalScaleQuestion(question, isMultipleSelection, hasOtherOption);
 
   const isOptionSelected = (option) => {
     if (isMultipleSelection) return Array.isArray(correctedResponse) && correctedResponse.includes(option);
@@ -310,19 +325,19 @@ const SurveyQuestion = ({
             </>
           )}
 
-          <OptionsContainer>
+          <OptionsContainer $horizontal={horizontalScale}>
             {question.options.map((option, idx) => {
               const selected = isOptionSelected(option);
               const canSel   = canSelectMore(option);
               // PROBLEMA 2: usar label de escala se disponível
               const displayLabel = scaleLabels ? (scaleLabels[option] ?? option) : option;
               return (
-                <OptionalItem key={idx} $selected={selected} $disabled={!canSel}>
+                <OptionalItem key={idx} $selected={selected} $disabled={!canSel} $compact={horizontalScale}>
                   {isMultipleSelection
                     ? <StyledCheckbox type="checkbox" checked={selected} onChange={() => handleOptionWithLimit(option)} disabled={!canSel} />
                     : <RadioInput type="radio" name={`q-${question.questionId}`} checked={selected} onChange={() => handleOptionWithLimit(option)} />
                   }
-                  <OptionLabel $selected={selected} $disabled={!canSel}>
+                  <OptionLabel $selected={selected} $disabled={!canSel} $compact={horizontalScale}>
                     {displayLabel}
                     {!canSel && !selected && <DisabledHint>{t('surveyQuestion.limitReachedHint')}</DisabledHint>}
                   </OptionLabel>

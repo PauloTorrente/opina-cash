@@ -270,13 +270,17 @@ export const useSurveyForm = ({ survey, accessToken, onResponseSuccess, onRespon
     setIsSubmitting(true);
     setSubmitError(null);
     try {
-      // Enviar só as perguntas visíveis (sem as ocultadas pelo Nunca)
-      const responseData = visibleQuestions.map((q, i) => {
-        const questionId = !isNaN(Number(q.questionId))
-          ? Number(q.questionId)
-          : !isNaN(Number(q.id)) ? Number(q.id) : i + 1;
-        return { questionId, answer: responses[q.questionId] };
-      });
+      // Enviar só as perguntas visíveis (sem as ocultadas pelo Nunca).
+      // questionId tem que ir exatamente como veio da encuesta — é sempre
+      // uma string ("t1_frequency", "q_1234_ab12", etc.), nunca um número.
+      // O backend faz `q.questionId === responseItem.questionId` (===
+      // estrito) contra o array de perguntas original, então convertê-lo
+      // pra Number aqui (ou usar a posição no array como fallback) nunca
+      // bate com nada e sempre estoura "Question with ID X not found".
+      const responseData = visibleQuestions.map((q) => ({
+        questionId: q.questionId,
+        answer: responses[q.questionId],
+      }));
 
       // Usamos o endpoint estrito (/respond): valida cada resposta contra o
       // schema da pergunta e normaliza a opção "Outro" para texto legível

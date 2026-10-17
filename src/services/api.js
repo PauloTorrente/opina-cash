@@ -1,6 +1,5 @@
 import axios from 'axios';
-
-const API_BASE_URL = 'https://enova-backend.onrender.com/api';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 export const registerUser = async (userData) => {
   const response = await axios.post(`${API_BASE_URL}/auth/register`, userData);

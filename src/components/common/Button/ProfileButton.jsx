@@ -8,27 +8,28 @@ const pulse = keyframes`
 
 const ButtonStyled = styled.button`
   width: ${(props) => (props.$fullWidth ? '100%' : 'auto')};
-  background-color: ${(props) => 
-    props.$valid ? '#6c63ff' : '#a5a1ff'};
-  color: white;
+  background-color: ${(props) =>
+    props.$valid ? 'var(--brand)' : 'var(--line)'};
+  color: ${(props) => (props.$valid ? 'white' : 'var(--muted)')};
   font-size: 1.2rem;
   font-weight: 600;
+  font-family: 'Archivo', sans-serif;
   padding: 1rem 2rem;
   border: none;
-  border-radius: 50px;
+  border-radius: 999px;
   cursor: ${(props) => (props.$valid ? 'pointer' : 'not-allowed')};
   transition: all 0.3s ease;
-  box-shadow: ${(props) => 
-    props.$valid ? '0 4px 6px rgba(108, 99, 255, 0.2)' : 'none'};
-  opacity: ${(props) => (props.$valid ? 1 : 0.8)};
+  box-shadow: ${(props) =>
+    props.$valid ? '0 4px 6px rgba(15, 154, 83, 0.2)' : 'none'};
+  opacity: 1;
   position: relative;
   overflow: hidden;
 
   &:hover {
-    transform: ${(props) => 
+    transform: ${(props) =>
       props.$valid ? 'scale(1.03)' : 'none'};
-    background-color: ${(props) => 
-      props.$valid ? '#5a52d6' : '#a5a1ff'};
+    background-color: ${(props) =>
+      props.$valid ? 'var(--brand-deep)' : 'var(--line)'};
   }
 
   &:active {

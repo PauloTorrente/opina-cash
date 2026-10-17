@@ -13,7 +13,7 @@ const Container = styled.div`
 const SuccessTitle = styled.h2`
   font-size: 2rem;
   margin-bottom: 1rem;
-  color: #28a745; // Green color for success
+  color: #14B67C; // Green color for success
 `;
 
 // Message paragraph that shows additional information about the survey
@@ -35,24 +35,24 @@ const CopyContainer = styled.div`
 const LinkInput = styled.input`
   width: 80%; // Takes 80% of the container width
   padding: 0.75rem; // Padding inside the input
-  border: 2px solid #ddd; // Light border color
+  border: 2px solid #E1E8DD; // Light border color
   border-radius: 6px; // Rounded corners
   font-size: 1rem;
   text-align: center; // Center the text inside the input
-  background-color: #f9f9f9; // Light background color
+  background-color: #EEF3EA; // Light background color
 `;
 
 // Button to copy the link, styled with a blue background
 const CopyButton = styled.button`
   padding: 0.75rem 1rem;
-  background-color: #007bff; // Blue background color
+  background-color: #F5851F; // Blue background color
   border: none;
   color: #fff; // White text color
   font-size: 1rem;
   border-radius: 6px; // Rounded corners
   cursor: pointer; // Pointer cursor when hovering over the button
   &:hover {
-    background-color: #0056b3; // Darker blue when hovered
+    background-color: #D96F0C; // Darker blue when hovered
   }
 `;
 

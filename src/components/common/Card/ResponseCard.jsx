@@ -22,14 +22,14 @@ const Card = styled(motion.div)`
 const Question = styled.h4`
   font-size: 1rem; // Font size for the question
   font-weight: 600; // Bold text for question
-  color: #1a1a1a; // Dark color for the question
+  color: #14251C; // Dark color for the question
   margin-bottom: 0.5rem; // Margin below the question
 `;
 
 // Styled component for the answer text
 const Answer = styled.p`
   font-size: 0.875rem; // Slightly smaller font for the answer
-  color: #666; // Lighter color for the answer text
+  color: #566258; // Lighter color for the answer text
 `;
 
 // ResponseCard component that takes a 'response' prop and displays the question and answer

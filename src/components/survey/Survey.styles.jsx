@@ -41,19 +41,19 @@ const checkPop = keyframes`
 // ─── Design Tokens ────────────────────────────────────────────────────────────
 
 const C = {
-  brand:    '#5B4FE9',
-  brand2:   '#43B89C',
-  brandDk:  '#4338CA',
-  danger:   '#EF4444',
-  warning:  '#F59E0B',
-  success:  '#10B981',
-  text:     '#111827',
-  textMid:  '#374151',
-  muted:    '#6B7280',
-  border:   '#E5E7EB',
-  bg:       '#F9FAFB',
+  brand:    '#0F9A53',
+  brand2:   '#14B67C',
+  brandDk:  '#0B6B3A',
+  danger:   '#D1453B',
+  warning:  '#B8860B',
+  success:  '#14B67C',
+  text:     '#14251C',
+  textMid:  '#566258',
+  muted:    '#566258',
+  border:   '#E1E8DD',
+  bg:       '#EEF3EA',
   bgCard:   '#FFFFFF',
-  shadow:   'rgba(91,79,233,0.08)',
+  shadow:   'rgba(15, 154, 83,0.08)',
 };
 
 // ─── Global reset helpers ─────────────────────────────────────────────────────
@@ -86,14 +86,14 @@ export const Container = styled.div`
 // ─── Survey Header ────────────────────────────────────────────────────────────
 
 export const SurveyHeader = styled.div`
-  background: linear-gradient(140deg, ${C.brand} 0%, #7C3AED 55%, #2563EB 100%);
+  background: linear-gradient(140deg, ${C.brand} 0%, #0B6B3A 55%, #F5851F 100%);
   border-radius: 20px;
   padding: 28px 24px 24px;
   margin-bottom: 20px;
   color: #fff;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(91,79,233,0.28);
+  box-shadow: 0 8px 32px rgba(15, 154, 83,0.28);
 
   /* Decorative circles */
   &::before {
@@ -251,10 +251,10 @@ export const RequiredBadge = styled.span`
   font-size: 0.7rem;
   color: ${C.danger};
   font-weight: 700;
-  background: #FEF2F2;
+  background: #FBEAE8;
   padding: 4px 9px;
   border-radius: 12px;
-  border: 1px solid #FECACA;
+  border: 1px solid #FBEAE8;
   white-space: nowrap;
 `;
 
@@ -298,8 +298,8 @@ export const LimitWarning = styled.div`
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
+  background: #FBEAE8;
+  border: 1px solid #FBEAE8;
   border-radius: 10px;
   color: ${C.danger};
   font-size: 0.82rem;
@@ -310,11 +310,11 @@ export const LimitWarning = styled.div`
 export const SelectionLimitInfo = styled.div`
   font-size: 0.8rem;
   padding: 4px 10px;
-  background: ${({ $isAtLimit }) => $isAtLimit ? '#FEF2F2' : '#ECFDF5'};
+  background: ${({ $isAtLimit }) => $isAtLimit ? '#FBEAE8' : '#EEF3EA'};
   color: ${({ $isAtLimit }) => $isAtLimit ? C.danger : C.success};
   border-radius: 12px;
   font-weight: 600;
-  border: 1px solid ${({ $isAtLimit }) => $isAtLimit ? '#FECACA' : '#A7F3D0'};
+  border: 1px solid ${({ $isAtLimit }) => $isAtLimit ? '#FBEAE8' : '#EEF3EA'};
 `;
 
 // ─── Options ─────────────────────────────────────────────────────────────────
@@ -335,7 +335,7 @@ export const OptionalItem = styled.label`
   border-radius: 14px;
   border: 1.5px solid ${({ $selected }) => $selected ? C.brand : C.border};
   background: ${({ $selected, $disabled }) =>
-    $selected ? C.brand + '0D' : $disabled ? '#FAFAFA' : C.bgCard};
+    $selected ? C.brand + '0D' : $disabled ? '#EEF3EA' : C.bgCard};
   cursor: ${({ $disabled }) => $disabled ? 'not-allowed' : 'pointer'};
   opacity: ${({ $disabled }) => $disabled ? 0.5 : 1};
   transition: all 0.15s ease;
@@ -367,6 +367,14 @@ export const OptionalItem = styled.label`
   `}
 `;
 
+// Face emoji shown above a 1-5 satisfaction/quality/agreement scale
+// option, in compact/horizontal layout — a quick sentiment cue on top of
+// the text label, not a replacement for it.
+export const ScaleEmoji = styled.span`
+  font-size: 1.6rem;
+  line-height: 1;
+`;
+
 export const OptionLabel = styled.span`
   font-size: 0.95rem;
   color: ${({ $disabled }) => $disabled ? C.muted : C.textMid};
@@ -394,7 +402,7 @@ export const RadioInput = styled.input.attrs({ type: 'radio' })`
   width: 20px;
   height: 20px;
   min-width: 20px;
-  border: 2px solid ${({ checked }) => checked ? C.brand : '#D1D5DB'};
+  border: 2px solid ${({ checked }) => checked ? C.brand : '#E1E8DD'};
   border-radius: 50%;
   background: ${({ checked }) => checked ? C.brand : C.bgCard};
   cursor: pointer;
@@ -422,7 +430,7 @@ export const StyledCheckbox = styled.input.attrs({ type: 'checkbox' })`
   width: 20px;
   height: 20px;
   min-width: 20px;
-  border: 2px solid ${({ checked }) => checked ? C.brand : '#D1D5DB'};
+  border: 2px solid ${({ checked }) => checked ? C.brand : '#E1E8DD'};
   border-radius: 6px;
   background: ${({ checked }) => checked ? C.brand : C.bgCard};
   cursor: pointer;
@@ -476,7 +484,7 @@ export const InputFieldStyled = styled.input`
     box-shadow: 0 0 0 3px ${C.brand}20;
     background: ${C.bgCard};
   }
-  &::placeholder { color: #9CA3AF; }
+  &::placeholder { color: #566258; }
 `;
 
 // ─── Character Counter ────────────────────────────────────────────────────────
@@ -502,15 +510,20 @@ export const MediaContainer = styled.div`
   margin: 14px 0;
   border-radius: 14px;
   overflow: hidden;
-  background: #F3F4F6;
+  background: #E1E8DD;
 `;
 
+// object-fit:cover on the horizontal case used to crop the sides off any
+// image wider than the 220px-tall box — "veio comprimido, não mostra a
+// imagem toda". contain always shows the whole image (letterboxed on
+// MediaContainer's background instead of cropped) regardless of orientation.
 export const ResponsiveImage = styled.img`
   width: 100%;
   height: auto;
-  max-height: ${({ $isVertical }) => $isVertical ? '400px' : '220px'};
-  object-fit: ${({ $isVertical }) => $isVertical ? 'contain' : 'cover'};
+  max-height: ${({ $isVertical }) => $isVertical ? '400px' : '280px'};
+  object-fit: contain;
   display: block;
+  margin-inline: auto;
 `;
 
 export const ResponsiveVideo = styled.div`
@@ -519,7 +532,7 @@ export const ResponsiveVideo = styled.div`
   padding-bottom: 56.25%;
   overflow: hidden;
   border-radius: 14px;
-  background: #000;
+  background: #14251C;
 
   iframe {
     position: absolute;
@@ -532,16 +545,20 @@ export const ResponsiveVideo = styled.div`
 
 // ─── Submit Button ────────────────────────────────────────────────────────────
 
+// El CTA más visto de toda la app (se toca en cada pregunta). Naranja
+// per el instructivo — "naranja = energía + acción (CTA)", el verde queda
+// para confianza/dinero.
 export const SubmitButton = styled.button`
   width: 100%;
   padding: 17px 20px;
   background: ${({ disabled }) =>
-    disabled ? '#D1D5DB' : `linear-gradient(135deg, ${C.brand} 0%, #7C3AED 100%)`};
-  color: ${({ disabled }) => disabled ? '#9CA3AF' : '#fff'};
+    disabled ? '#E1E8DD' : `linear-gradient(135deg, #F5851F 0%, #D96F0C 100%)`};
+  color: ${({ disabled }) => disabled ? '#566258' : '#fff'};
   border: none;
   border-radius: 16px;
   font-size: 1rem;
   font-weight: 700;
+  font-family: 'Archivo', sans-serif;
   cursor: ${({ disabled }) => disabled ? 'not-allowed' : 'pointer'};
   transition: all 0.2s;
   display: flex;
@@ -549,18 +566,18 @@ export const SubmitButton = styled.button`
   justify-content: center;
   gap: 8px;
   letter-spacing: 0.01em;
-  box-shadow: ${({ disabled }) => disabled ? 'none' : `0 6px 24px rgba(91,79,233,0.35)`};
+  box-shadow: ${({ disabled }) => disabled ? 'none' : `0 6px 24px rgba(245, 133, 31, 0.35)`};
   margin-top: 20px;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(91,79,233,0.42);
+    box-shadow: 0 8px 28px rgba(245, 133, 31, 0.42);
   }
   &:active:not(:disabled) {
     transform: translateY(0);
-    box-shadow: 0 4px 16px rgba(91,79,233,0.28);
+    box-shadow: 0 4px 16px rgba(245, 133, 31, 0.28);
   }
 `;
 
@@ -578,8 +595,8 @@ export const SpinnerIcon = styled.span`
 // ─── Warning / Terms ──────────────────────────────────────────────────────────
 
 export const WarningBox = styled.div`
-  background: #FFFBEB;
-  border: 1.5px solid #FDE68A;
+  background: #FAF1DD;
+  border: 1.5px solid #FAF1DD;
   border-radius: 16px;
   padding: 18px 16px;
   margin: 20px 0;
@@ -590,7 +607,7 @@ export const WarningTitle = styled.div`
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  color: #92400E;
+  color: #78350F;
   font-size: 0.92rem;
   margin-bottom: 8px;
 `;
@@ -609,7 +626,7 @@ export const TermsRow = styled.label`
   padding: 14px 16px;
   background: ${C.bgCard};
   border-radius: 12px;
-  border: 1.5px solid ${({ $checked }) => $checked ? C.brand2 : '#FDE68A'};
+  border: 1.5px solid ${({ $checked }) => $checked ? C.brand2 : '#FAF1DD'};
   transition: border-color 0.18s, background 0.18s;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -623,7 +640,7 @@ export const TermsCheckbox = styled.input.attrs({ type: 'checkbox' })`
   width: 22px;
   height: 22px;
   min-width: 22px;
-  border: 2px solid ${({ checked }) => checked ? C.brand2 : '#D4B600'};
+  border: 2px solid ${({ checked }) => checked ? C.brand2 : '#B8860B'};
   border-radius: 6px;
   background: ${({ checked }) => checked ? C.brand2 : C.bgCard};
   cursor: pointer;
@@ -690,14 +707,14 @@ export const ModalContent = styled.div`
 export const ModalIcon = styled.div`
   width: 76px;
   height: 76px;
-  background: linear-gradient(135deg, ${C.brand2} 0%, #059669 100%);
+  background: linear-gradient(135deg, ${C.brand2} 0%, #0B6B3A 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
   font-size: 2.2rem;
-  box-shadow: 0 8px 24px rgba(67,184,156,0.35);
+  box-shadow: 0 8px 24px rgba(20, 182, 124,0.35);
 `;
 
 export const ModalTitle = styled.h2`
@@ -718,7 +735,7 @@ export const ModalText = styled.p`
 export const ModalButton = styled.button`
   width: 100%;
   padding: 16px;
-  background: linear-gradient(135deg, ${C.brand} 0%, #7C3AED 100%);
+  background: linear-gradient(135deg, ${C.brand} 0%, #0B6B3A 100%);
   color: white;
   border: none;
   border-radius: 14px;
@@ -726,7 +743,7 @@ export const ModalButton = styled.button`
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 4px 16px rgba(91,79,233,0.3);
+  box-shadow: 0 4px 16px rgba(15, 154, 83,0.3);
   -webkit-tap-highlight-color: transparent;
 
   &:active { transform: scale(0.98); }
@@ -757,13 +774,13 @@ export const StateCard = styled.div`
 export const StateIcon = styled.div`
   width: 80px; height: 80px;
   border-radius: 50%;
-  background: ${({ $bg }) => $bg || `linear-gradient(135deg, ${C.brand} 0%, #7C3AED 100%)`};
+  background: ${({ $bg }) => $bg || `linear-gradient(135deg, ${C.brand} 0%, #0B6B3A 100%)`};
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 2.2rem;
   margin: 0 auto 24px;
-  box-shadow: ${({ $shadow }) => $shadow || `0 8px 24px rgba(91,79,233,0.25)`};
+  box-shadow: ${({ $shadow }) => $shadow || `0 8px 24px rgba(15, 154, 83,0.25)`};
 `;
 
 export const StateTitle = styled.h2`
@@ -798,7 +815,7 @@ export const CountdownBadge = styled.div`
 
 export const HomeButton = styled.button`
   padding: 14px 28px;
-  background: linear-gradient(135deg, ${C.brand} 0%, #7C3AED 100%);
+  background: linear-gradient(135deg, ${C.brand} 0%, #0B6B3A 100%);
   color: #fff;
   border: none;
   border-radius: 14px;
@@ -809,7 +826,7 @@ export const HomeButton = styled.button`
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 4px 16px rgba(91,79,233,0.28);
+  box-shadow: 0 4px 16px rgba(15, 154, 83,0.28);
   -webkit-tap-highlight-color: transparent;
 
   &:active { transform: scale(0.97); }
@@ -841,8 +858,8 @@ export const LoadingText = styled.p`
 `;
 
 export const ErrorCard = styled.div`
-  background: #FFF5F5;
-  border: 1.5px solid #FECACA;
+  background: #FBEAE8;
+  border: 1.5px solid #FBEAE8;
   border-radius: 16px;
   padding: 32px 24px;
   text-align: center;
@@ -876,7 +893,7 @@ export const CheckboxContainer = styled.div`
   gap: 10px;
   padding: 10px;
   border-radius: 8px;
-  &:hover { background: #F3F4F6; }
+  &:hover { background: #E1E8DD; }
 `;
 
 // ─── Aliases usados em outros componentes ─────────────────────────────────────

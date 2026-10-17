@@ -28,7 +28,7 @@ const CommentContainer = styled(motion.div)`
 const CommentTitle = styled.h2`
   font-size: 1.5rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #14251C;
   margin-bottom: 1.5rem;
 `;
 
@@ -43,18 +43,18 @@ const CommentList = styled.div`
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: #6c63ff; // Custom scrollbar color
+    background-color: #0F9A53; // Custom scrollbar color
     border-radius: 4px;
   }
 
   &::-webkit-scrollbar-track {
-    background-color: #f1f1f1; // Light background for scrollbar track
+    background-color: #E1E8DD; // Light background for scrollbar track
   }
 `;
 
 // Each comment item inside the list
 const CommentItem = styled(motion.div)`
-  background-color: #f8f9fa;
+  background-color: #EEF3EA;
   border-radius: 8px;
   padding: 1rem;
   margin-bottom: 1rem;
@@ -65,14 +65,14 @@ const CommentItem = styled(motion.div)`
 const QuestionText = styled.h3`
   font-size: 1.25rem;
   font-weight: 500;
-  color: #1a1a1a;
+  color: #14251C;
   margin-bottom: 0.5rem;
 `;
 
 // Styled answer text
 const AnswerText = styled.p`
   font-size: 1rem;
-  color: #333;
+  color: #14251C;
   margin: 0;
 `;
 

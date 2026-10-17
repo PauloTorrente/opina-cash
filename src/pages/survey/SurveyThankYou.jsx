@@ -24,7 +24,7 @@ const SurveyThankYou = () => {
     <StatePageWrapper>
       <StateCard>
         <StateIcon
-          $bg="linear-gradient(135deg, #10B981 0%, #34D399 100%)"
+          $bg="linear-gradient(135deg, #14B67C 0%, #3DBE82 100%)"
           $shadow="0 8px 24px rgba(16,185,129,0.3)"
         >🎉</StateIcon>
         <StateTitle>{t('surveyForm.successTitle')}</StateTitle>

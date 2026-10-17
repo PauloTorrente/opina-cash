@@ -12,7 +12,7 @@ const FiltersContainer = styled.div`
 // Styled select dropdown for filtering options
 const Select = styled.select`
   padding: 0.5rem; // Padding for the select box
-  border: 1px solid #ccc; // Light border color
+  border: 1px solid #E1E8DD; // Light border color
   border-radius: 8px; // Rounded corners for the select box
   font-size: 1rem; // Font size for the options inside the select
 `;

@@ -17,13 +17,13 @@ export const SearchInput = styled.input`
   flex: 1;
   min-width: 200px;
   padding: 0.7rem 1rem;
-  border: 2px solid #ecf0f1;
+  border: 2px solid #E1E8DD;
   border-radius: 8px;
   font-size: 1rem;
   transition: all 0.3s ease;
 
   &:focus {
-    border-color: #3498db;
+    border-color: #F5851F;
     outline: none;
     box-shadow: 0 0 0 3px rgba(52,152,219,0.2);
   }
@@ -34,7 +34,7 @@ export const FilterButton = styled.button`
   align-items: center;
   gap: 0.5rem;
   padding: 0.7rem 1.2rem;
-  background: ${props => props.active ? '#3498db' : '#ecf0f1'};
+  background: ${props => props.active ? '#F5851F' : '#E1E8DD'};
   color: ${props => props.active ? 'white' : 'inherit'};
   border: none;
   border-radius: 8px;
@@ -43,7 +43,7 @@ export const FilterButton = styled.button`
   transition: all 0.3s ease;
 
   &:hover {
-    background: ${props => props.active ? '#2980b9' : '#bdc3c7'};
+    background: ${props => props.active ? '#D96F0C' : '#566258'};
   }
 `;
 

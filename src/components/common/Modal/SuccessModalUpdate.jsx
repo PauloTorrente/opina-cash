@@ -28,13 +28,13 @@ const ModalContent = styled(motion.div)`
 
 
 const ModalTitle = styled.h2`
-  color: #6c63ff;
+  color: #0F9A53;
   margin-bottom: 1rem;
 `;
 
 
 const ModalButton = styled.button`
-  background-color: #6c63ff;
+  background-color: #0F9A53;
   color: white;
   font-size: 1rem;
   padding: 0.75rem 1.5rem;
@@ -44,13 +44,13 @@ const ModalButton = styled.button`
   margin-top: 1rem;
 
   &:hover {
-    background-color: #5a52e0;
+    background-color: #0B6B3A;
   }
 `;
 
 
 const CountdownText = styled.p`
-  color: #555;
+  color: #566258;
   font-size: 0.9rem;
   margin-top: 1rem;
 `;

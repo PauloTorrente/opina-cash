@@ -6,7 +6,7 @@ import { useTranslation } from '../../i18n/LanguageContext';
 const StrengthBarContainer = styled.div`
   width: 100%; // Full width of the container
   height: 8px; // Height of the bar
-  background-color: #e0e0e0; // Light gray background color
+  background-color: #E1E8DD; // Light gray background color
   border-radius: 4px; // Rounded corners
   margin-top: 0.5rem; // Space above the bar
   overflow: hidden; // Hide overflow content
@@ -17,10 +17,10 @@ const StrengthBar = styled.div`
   height: 100%; // The height of the bar takes the full container height
   border-radius: 4px; // Rounded corners for the bar
   background-color: ${(props) => {
-    if (props.$strength === 'weak') return '#ff4d4d'; // Red for weak
-    if (props.$strength === 'medium') return '#ffa500'; // Orange for medium
-    if (props.$strength === 'strong') return '#28a745'; // Green for strong
-    return '#e0e0e0'; // Default to light gray if no strength
+    if (props.$strength === 'weak') return '#D1453B'; // Red for weak
+    if (props.$strength === 'medium') return '#F5851F'; // Orange for medium
+    if (props.$strength === 'strong') return '#14B67C'; // Green for strong
+    return '#E1E8DD'; // Default to light gray if no strength
   }};
 `;
 
@@ -28,12 +28,12 @@ const StrengthBar = styled.div`
 const PasswordRequirements = styled.div`
   margin-top: 0.5rem; // Space above the list
   font-size: 0.9rem; // Smaller font size for the text
-  color: #555; // Gray text color
+  color: #566258; // Gray text color
 `;
 
 // Individual requirement item showing whether it's valid or not
 const Requirement = styled.p`
-  color: ${(props) => (props.$valid ? '#28a745' : '#ff4d4d')}; // Green if valid, red if invalid
+  color: ${(props) => (props.$valid ? '#14B67C' : '#D1453B')}; // Green if valid, red if invalid
   margin: 0.25rem 0; // Small margin between each requirement
 `;
 

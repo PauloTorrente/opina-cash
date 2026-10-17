@@ -10,22 +10,22 @@ const StyledPhoneInputWrapper = styled.div`
     display: block;
     font-weight: bold;
     margin-bottom: 0.3rem;
-    color: #0f172a;
+    color: #14251C;
   }
 
   .PhoneInput {
     display: flex;
     align-items: center;
     width: 100%;
-    background-color: #f8fafc;
-    border: 1px solid #cbd5e1;
+    background-color: #EEF3EA;
+    border: 1px solid #E1E8DD;
     border-radius: 8px;
     padding: 0.75rem;
     transition: border 0.2s ease;
   }
 
   .PhoneInput:focus-within {
-    border-color: #3b82f6;
+    border-color: #F5851F;
   }
 
   .PhoneInputCountry {
@@ -42,13 +42,13 @@ const StyledPhoneInputWrapper = styled.div`
     flex: 1;
     background: transparent;
     border: none;
-    color: #0f172a;
+    color: #14251C;
     font-size: 1rem;
     outline: none;
   }
 
   .PhoneInputInput::placeholder {
-    color: #64748b;
+    color: #566258;
   }
 `;
 

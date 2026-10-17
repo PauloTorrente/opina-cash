@@ -5,14 +5,48 @@
   padding: 0;
 }
 
+/* Opina Cash brand tokens — valores exactos del mockup de referencia
+   (opina_cash_web.html, sección :root). Mismos nombres de token que el
+   mockup del sitio, para que app y sitio compartan un solo vocabulario
+   de color aunque vivan en proyectos separados. */
 :root {
-  font-family: 'DM Sans', 'Nunito', system-ui, -apple-system, sans-serif;
+  --bg: #F7F9F5;
+  --surface: #FFFFFF;
+  --surface-2: #EEF3EA;
+  --ink: #14251C;
+  --muted: #566258;
+  --line: #E1E8DD;
+  --brand: #0F9A53;
+  --brand-deep: #0B6B3A;
+  --brand-light: #3DBE82;
+  --forest: #0C3324;
+  --forest-2: #092619;
+  --accent: #F5851F;
+  --accent-deep: #D96F0C;
+  --money: #14B67C;
+  /* Texto sobre fondos forest (hero, CTA final, stats) — no es lo mismo
+     que --ink, que asume fondo claro. */
+  --on-forest: #EAF4EC;
+  --on-forest-muted: #A7C6B4;
+  --shadow: 0 1px 2px rgba(12,51,36,.06), 0 12px 30px -12px rgba(12,51,36,.18);
+  --shadow-lift: 0 2px 4px rgba(12,51,36,.08), 0 22px 48px -16px rgba(12,51,36,.28);
+  --r: 16px;
+  --r-lg: 22px;
+  /* El brief no define error/aviso (es sobre marca/confianza/dinero) —
+     se agregan acá, en la misma familia tierra/cálida, para no volver a
+     caer en el azul/rojo/verde "Bootstrap" genérico que tenía la app. */
+  --danger: #D1453B;
+  --danger-soft: #FBEAE8;
+  --warn: #B8860B;
+  --warn-soft: #FAF1DD;
+
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: light;
-  color: #111827;
-  background-color: #F9FAFB;
+  color: var(--ink);
+  background-color: var(--bg);
 
   /* Smooth scrolling */
   scroll-behavior: smooth;
@@ -27,6 +61,37 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Dark mode — valores exactos del mockup (su :root[data-theme="dark"] /
+   prefers-color-scheme:dark block). Nota: en modo oscuro brand/accent/money
+   cambian de tono (más brillantes) para mantener contraste — no son los
+   mismos valores que en claro con solo el fondo invertido. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A130F;
+    --surface: #12201A;
+    --surface-2: #18291F;
+    --ink: #E9F2EB;
+    --muted: #9EB2A5;
+    --line: #213329;
+    --brand: #2CC079;
+    --brand-deep: #1E9A5A;
+    --forest: #082017;
+    --forest-2: #061912;
+    --accent: #FB9433;
+    --accent-deep: #E07E1C;
+    --money: #2ED598;
+    --on-forest: #EAF4EC;
+    --on-forest-muted: #A7C6B4;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 34px -14px rgba(0,0,0,.6);
+    --shadow-lift: 0 2px 6px rgba(0,0,0,.5), 0 26px 54px -18px rgba(0,0,0,.7);
+    --danger-soft: rgba(209, 69, 59, 0.16);
+    --warn-soft: rgba(184, 134, 11, 0.18);
+    color-scheme: dark;
+    color: var(--ink);
+    background-color: var(--bg);
+  }
+}
+
 html, body, #root {
   min-height: 100%;
   width: 100%;
@@ -36,15 +101,16 @@ body {
   display: block;
   min-width: 320px;
   min-height: 100vh;
-  background: #F9FAFB;
+  background: var(--bg);
   overscroll-behavior-y: none;
 }
 
 /* ── Typography ──────────────────────────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
+  font-family: 'Archivo', 'Manrope', system-ui, sans-serif;
+  font-weight: 800;
   line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 /* ── Form elements ───────────────────────────────────────────────────────── */
@@ -70,10 +136,10 @@ textarea {
 /* ── Links ───────────────────────────────────────────────────────────────── */
 a {
   font-weight: 500;
-  color: #5B4FE9;
+  color: var(--brand);
   text-decoration: none;
 }
-a:hover { color: #4338CA; }
+a:hover { color: var(--brand-deep); }
 
 /* ── Mobile-specific ─────────────────────────────────────────────────────── */
 @media (max-width: 480px) {

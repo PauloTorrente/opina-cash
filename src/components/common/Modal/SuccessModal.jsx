@@ -53,7 +53,7 @@ const SuccessModal = ({ onClose }) => {
 
         <ModalTitle>{t('successModal.title')}</ModalTitle>
 
-        <p style={{ color: '#64748b', marginBottom: '1rem' }}>
+        <p style={{ color: '#566258', marginBottom: '1rem' }}>
           {t('successModal.subtitle')}
         </p>
 
@@ -63,15 +63,15 @@ const SuccessModal = ({ onClose }) => {
           transition={{ delay: 0.3 }}
         >
           <p>
-            <FiCheckCircle color="#10b981" size={18} />
+            <FiCheckCircle color="#14B67C" size={18} />
             <span>{t('successModal.step1')}</span>
           </p>
           <p>
-            <FiCheckCircle color="#10b981" size={18} />
+            <FiCheckCircle color="#14B67C" size={18} />
             <span>{t('successModal.step2')}</span>
           </p>
           <p>
-            <FiCheckCircle color="#10b981" size={18} />
+            <FiCheckCircle color="#14B67C" size={18} />
             <span>{t('successModal.step3')}</span>
           </p>
         </InfoCard>
@@ -101,7 +101,7 @@ const SuccessModal = ({ onClose }) => {
           style={{
             marginTop: '1.5rem',
             fontSize: '0.8rem',
-            color: '#94a3b8',
+            color: '#566258',
             opacity: 0.7
           }}
           initial={{ opacity: 0 }}

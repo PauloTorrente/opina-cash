@@ -1,7 +1,6 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import axios from 'axios';
-
-const API_BASE_URL = 'https://enova-backend.onrender.com/api';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 const AuthContext = createContext();
 
@@ -68,12 +67,20 @@ export const AuthProvider = ({ children }) => {
     initializeUser();
   }, []);
 
+  // Re-fetches the current profile and swaps it into `user` — used after
+  // login, and anywhere else the server-side profile just changed under
+  // us (e.g. the wallet balance right after a paid survey response).
+  const refreshUser = async () => {
+    const userResponse = await client.get('/users/me');
+    setUser(userResponse.data);
+    return userResponse.data;
+  };
+
   // Called after the login request has already set the auth cookies —
   // fetches the profile to populate `user` (role included).
   const login = async () => {
     try {
-      const userResponse = await client.get('/users/me');
-      setUser(userResponse.data);
+      await refreshUser();
       return '/';
     } catch (error) {
       console.error('Login error:', error);
@@ -129,7 +136,8 @@ export const AuthProvider = ({ children }) => {
       login,
       logout,
       loading,
-      authFetch
+      authFetch,
+      refreshUser
     }}>
       {children}
     </AuthContext.Provider>

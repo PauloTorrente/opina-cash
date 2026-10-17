@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useContext } from 'react';
 import AuthContext from '../context/AuthContext';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 // Custom hook to fetch and manage survey data
 // accessTokenParam: optional override; if not provided, reads from URL query string
@@ -44,7 +45,7 @@ export const useSurvey = (accessTokenParam) => {
         }
 
         // Fetch survey data from API — the auth cookie rides along automatically
-        const apiUrl = `https://enova-backend.onrender.com/api/surveys/respond?accessToken=${accessToken}`;
+        const apiUrl = `${API_BASE_URL}/surveys/respond?accessToken=${accessToken}`;
 
         const response = await fetch(apiUrl, {
           credentials: 'include',

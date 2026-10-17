@@ -5,21 +5,23 @@ import styled, { keyframes, css } from 'styled-components';
 import PhoneInput from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 import { useTranslation } from '../../i18n/LanguageContext';
+import { hasCompletedFiltroPreliminar } from '../../utils/profileCompletion';
+import { useSurgicalProfilingStatus } from '../../hooks/useSurgicalProfilingStatus';
 
 // ─── Tokens ───────────────────────────────────────────────────────────────────
 const C = {
-  bg:       '#F5F3EE',
+  bg:       '#EEF3EA',
   card:     '#FFFFFF',
-  brand:    '#2A9D8F',
-  brandDk:  '#1F7A6D',
+  brand:    '#14B67C',
+  brandDk:  '#0B6B3A',
   accent:   '#E76F51',
   text:     '#1A1A2E',
   textMid:  '#3D3D5C',
   muted:    '#8A8AA0',
-  border:   '#E2DDD6',
-  error:    '#E63946',
-  success:  '#2A9D8F',
-  inputBg:  '#FAF9F6',
+  border:   '#E1E8DD',
+  error:    '#D1453B',
+  success:  '#14B67C',
+  inputBg:  '#EEF3EA',
 };
 
 // ─── Animations ───────────────────────────────────────────────────────────────
@@ -50,7 +52,7 @@ const Page = styled.div`
 `;
 
 const Hero = styled.div`
-  background: linear-gradient(150deg, #2A9D8F 0%, #21867A 55%, #1A6B5F 100%);
+  background: linear-gradient(150deg, #14B67C 0%, #0B6B3A 55%, #0B6B3A 100%);
   padding: 48px 20px 64px;
   position: relative;
   overflow: hidden;
@@ -132,7 +134,7 @@ const ProgressCard = styled.div`
 const ProgressTrack = styled.div`
   flex: 1;
   height: 8px;
-  background: #EBE8E2;
+  background: #E1E8DD;
   border-radius: 4px;
   overflow: hidden;
 `;
@@ -142,7 +144,7 @@ const ProgressFill = styled.div`
   width: ${({ $pct }) => $pct}%;
   background: ${({ $pct }) =>
     $pct === 100
-      ? `linear-gradient(90deg, ${C.brand}, #34D399)`
+      ? `linear-gradient(90deg, ${C.brand}, #3DBE82)`
       : `linear-gradient(90deg, ${C.brand}, #52C7BB)`};
   border-radius: 4px;
   transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -228,7 +230,7 @@ const FieldInput = styled.input`
   -webkit-appearance: none;
   appearance: none;
 
-  &::placeholder { color: #BDB8B0; }
+  &::placeholder { color: #E1E8DD; }
   &[type="number"] { -moz-appearance: textfield; }
   &[type="number"]::-webkit-inner-spin-button,
   &[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
@@ -244,7 +246,7 @@ const FieldSelect = styled.select`
   background: transparent;
   font-size: 1rem;
   font-family: inherit;
-  color: ${({ value }) => !value ? '#BDB8B0' : C.text};
+  color: ${({ value }) => !value ? '#E1E8DD' : C.text};
   padding: 0;
   outline: none;
   -webkit-appearance: none;
@@ -252,7 +254,7 @@ const FieldSelect = styled.select`
   cursor: pointer;
 
   option { color: ${C.text}; }
-  option[value=""] { color: #BDB8B0; }
+  option[value=""] { color: #E1E8DD; }
 
   @media (max-width: 480px) { font-size: 16px; }
 `;
@@ -312,7 +314,7 @@ const PhoneWrap = styled.div`
     font-family: inherit;
     color: ${C.text};
     outline: none;
-    &::placeholder { color: #BDB8B0; }
+    &::placeholder { color: #E1E8DD; }
     @media (max-width: 480px) { font-size: 16px; }
   }
 `;
@@ -329,9 +331,9 @@ const SubmitBtn = styled.button`
   padding: 17px;
   background: ${({ $valid }) =>
     $valid
-      ? `linear-gradient(135deg, ${C.brand} 0%, #1F8A7E 100%)`
-      : '#D4CFC8'};
-  color: ${({ $valid }) => $valid ? '#fff' : '#9E9994'};
+      ? `linear-gradient(135deg, ${C.brand} 0%, #0B6B3A 100%)`
+      : '#E1E8DD'};
+  color: ${({ $valid }) => $valid ? '#fff' : '#566258'};
   border: none;
   border-radius: 16px;
   font-size: 1rem;
@@ -410,7 +412,7 @@ const ModalText = styled.p`
 const ModalBtn = styled.button`
   width: 100%;
   padding: 15px;
-  background: linear-gradient(135deg, ${C.brand} 0%, #1F8A7E 100%);
+  background: linear-gradient(135deg, ${C.brand} 0%, #0B6B3A 100%);
   color: #fff;
   border: none;
   border-radius: 14px;
@@ -424,7 +426,7 @@ const ModalBtn = styled.button`
 
 // ─── Loading skeleton ─────────────────────────────────────────────────────────
 const SkeletonBase = styled.div`
-  background: linear-gradient(90deg, #EBE8E2 25%, #F5F3EE 50%, #EBE8E2 75%);
+  background: linear-gradient(90deg, #E1E8DD 25%, #EEF3EA 50%, #E1E8DD 75%);
   background-size: 300% 100%;
   animation: ${shimmer} 1.4s infinite;
   border-radius: 10px;
@@ -548,7 +550,7 @@ export default function Profile() {
   const { t } = useTranslation();
   const SECTIONS = getSections(t);
   const CHILDREN_FIELDS = getChildrenFields(t);
-  const { authFetch, user } = useContext(AuthContext);
+  const { authFetch, user, refreshUser } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [form,        setForm]        = useState(null);
@@ -558,6 +560,12 @@ export default function Profile() {
   const [showModal,   setShowModal]   = useState(false);
   const [saveError,   setSaveError]   = useState('');
   const [hasChildren, setHasChildren] = useState(false);
+  const [needsFiltroPreliminar, setNeedsFiltroPreliminar] = useState(false);
+  // Sólo se consulta una vez que el modal de "guardado" va a mostrar la
+  // rama genérica (Filtro Preliminar ya completo) — si todavía falta esa,
+  // ésa sigue siendo la prioridad y no hace falta esta llamada de más.
+  const { needsSurgicalProfiling, surveyAccessToken } =
+    useSurgicalProfilingStatus(showModal && !needsFiltroPreliminar);
 
   // Carrega dados do usuário
   useEffect(() => {
@@ -567,8 +575,11 @@ export default function Profile() {
         const d   = res.data;
         if (d.phone_number && typeof d.phone_number !== 'string') d.phone_number = '';
         if (typeof d.children_ages === 'string') d.children_ages = d.children_ages.replace(/[{}]/g, '');
+        // El select usa 'Sí'/'No' pero el backend guarda hasChildren como
+        // booleano — sin este mapeo el select siempre cargaba en blanco.
+        d.children = d.hasChildren === true ? 'Sí' : d.hasChildren === false ? 'No' : '';
         setForm(d);
-        setHasChildren(d.children === 'Sí' || d.children_count > 0);
+        setHasChildren(d.hasChildren === true || d.children_count > 0);
       } catch (e) {
         console.error('Error loading profile:', e);
       }
@@ -619,12 +630,26 @@ export default function Profile() {
       const payload = {
         ...form,
         phone_number:  form.phone_number || null,
+        // El backend sólo reconoce el campo booleano hasChildren — "children"
+        // ('Sí'/'No') es sólo el valor local de este select y nunca se
+        // guardaba antes de este mapeo (bug: se perdía en cada envío).
+        hasChildren:   form.children === 'Sí',
         childrenCount: hasChildren ? (parseInt(form.children_count) || null) : null,
         childrenAges:  hasChildren
           ? (form.children_ages || '').split(',').map(a => parseInt(a.trim())).filter(n => !isNaN(n))
           : [],
       };
-      await authFetch('/users/me', { method: 'PATCH', data: payload });
+      const res = await authFetch('/users/me', { method: 'PATCH', data: payload });
+      // Sin esto, el `user` del AuthContext (lo que Home.jsx usa para
+      // decidir needsBasicInfo/needsFiltroPreliminar) se quedaba con los
+      // datos de ANTES de este guardado — el aviso de Fase 2 en Home
+      // nunca se activaba porque seguía viendo el perfil básico como
+      // incompleto aunque recién se acabara de completar aquí.
+      await refreshUser().catch(() => {});
+      // Sólo se manda a la Filtro Preliminar si todavía no la completó —
+      // si vuelve aquí después a editar algo, no lo hacemos repetir esa
+      // sesión ya cobrada.
+      setNeedsFiltroPreliminar(!hasCompletedFiltroPreliminar(res.data));
       setShowModal(true);
     } catch (e) {
       console.error('Error saving profile:', e);
@@ -765,21 +790,44 @@ export default function Profile() {
         </SubmitBtn>
       </SubmitWrap>
 
-      {/* ── Modal de sucesso ── */}
-      {showModal && (
-        <Overlay>
-          <ModalCard>
-            <ModalEmoji>🎉</ModalEmoji>
-            <ModalTitle>{t('profile.modalTitle')}</ModalTitle>
-            <ModalText>
-              {t('profile.modalText')}
-            </ModalText>
-            <ModalBtn onClick={() => { setShowModal(false); navigate('/'); }}>
-              {t('profile.modalButton')}
-            </ModalBtn>
-          </ModalCard>
-        </Overlay>
-      )}
+      {/* ── Modal de sucesso ──
+          Tres ramas, en orden de prioridad: Filtro Preliminar (Fase 2) si
+          todavía falta, si no Perfilación Quirúrgica (Fase 3) si todavía
+          falta, si no el genérico "listo, vuelve al inicio". */}
+      {showModal && (() => {
+        const offersSurgical = !needsFiltroPreliminar && needsSurgicalProfiling && surveyAccessToken;
+        const text = needsFiltroPreliminar
+          ? t('profile.modalTextNextStep')
+          : offersSurgical
+          ? t('profile.modalTextSurgical')
+          : t('profile.modalText');
+        const buttonLabel = needsFiltroPreliminar
+          ? t('profile.modalButtonNextStep')
+          : offersSurgical
+          ? t('profile.modalButtonSurgical')
+          : t('profile.modalButton');
+        const target = needsFiltroPreliminar
+          ? '/profile/filtro-preliminar'
+          : offersSurgical
+          ? `/survey/${surveyAccessToken}`
+          : '/';
+
+        return (
+          <Overlay>
+            <ModalCard>
+              <ModalEmoji>🎉</ModalEmoji>
+              <ModalTitle>{t('profile.modalTitle')}</ModalTitle>
+              <ModalText>{text}</ModalText>
+              <ModalBtn onClick={() => {
+                setShowModal(false);
+                navigate(target);
+              }}>
+                {buttonLabel}
+              </ModalBtn>
+            </ModalCard>
+          </Overlay>
+        );
+      })()}
     </Page>
   );
 }

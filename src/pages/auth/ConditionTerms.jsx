@@ -8,10 +8,11 @@ const TermsContainer = styled.div`
   max-width: 600px;
   margin: 0 auto;
   padding: 1.5rem;
-  background-color: #fff5f8;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  font-family: 'Manrope', sans-serif;
 
   @media (max-width: 480px) {
     padding: 1rem;
@@ -20,10 +21,9 @@ const TermsContainer = styled.div`
 
 const Title = styled.h2`
   text-align: center;
-  color: #9b5de5;
+  color: var(--brand-deep);
   margin-bottom: 1rem;
   font-size: 1.5rem;
-  font-weight: 600;
 `;
 
 const TermsContent = styled.div`
@@ -38,19 +38,19 @@ const TermsContent = styled.div`
   }
   
   &::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: var(--line);
     border-radius: 10px;
   }
-  
+
   &::-webkit-scrollbar-thumb {
-    background: #c9c4e4;
+    background: var(--brand-light);
     border-radius: 10px;
   }
 `;
 
 const TermsText = styled.p`
   font-size: 0.95rem;
-  color: #333;
+  color: var(--ink);
   margin-bottom: 1rem;
   line-height: 1.6;
   text-align: justify;
@@ -61,10 +61,11 @@ const TermsText = styled.p`
 `;
 
 const Highlight = styled.span`
-  background-color: #f0e6ff;
+  background-color: var(--surface-2);
+  color: var(--brand-deep);
   padding: 2px 4px;
   border-radius: 3px;
-  font-weight: 500;
+  font-weight: 700;
 `;
 
 const ButtonContainer = styled.div`
@@ -100,21 +101,24 @@ const Button = styled.button`
 `;
 
 const AcceptButton = styled(Button)`
-  background-color: #6c63ff;
+  background-color: var(--brand);
   color: white;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
 
   &:hover {
-    background-color: #5a52e0;
+    background-color: var(--brand-deep);
   }
 `;
 
 const DeclineButton = styled(Button)`
-  background-color: #f5f5f5;
-  color: #666;
-  border: 1px solid #ddd;
+  background-color: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-weight: 700;
 
   &:hover {
-    background-color: #eaeaea;
+    background-color: var(--line);
   }
 `;
 

@@ -10,6 +10,7 @@ import Survey from './pages/survey/Survey';
 import Results from './pages/results/Results';
 import CreateSurvey from './pages/survey/CreateSurvey'; 
 import Profile from './pages/profile/Profile';
+import FiltroPreliminar from './pages/profile/FiltroPreliminar';
 import Dashboard from './pages/dashboard/Dashboard';
 import Navbar from "./components/layout/Navbar/Navbar";
 import PrivateRoute from './routes/PrivateRoute';
@@ -36,6 +37,18 @@ function App() {
             <Route path="/terms" element={<ConditionTerms />} />
 
             {/* Rotas protegidas */}
+            {/* Forma con el token en el path — la que genera Enova Pulse
+                al copiar el enlace de una encuesta (ver handleCopyLink). */}
+            <Route
+              path="/survey/:accessToken"
+              element={
+                <PrivateRoute>
+                  <Survey />
+                </PrivateRoute>
+              }
+            />
+            {/* Forma con el token en query string — se mantiene por si hay
+                algún enlace viejo compartido así. */}
             <Route
               path="/survey/respond"
               element={
@@ -73,6 +86,14 @@ function App() {
               element={
                 <PrivateRoute>
                   <Profile />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="/profile/filtro-preliminar"
+              element={
+                <PrivateRoute>
+                  <FiltroPreliminar />
                 </PrivateRoute>
               }
             />

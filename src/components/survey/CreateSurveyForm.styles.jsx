@@ -21,11 +21,11 @@ export const Input = styled.input`
   width: 100%;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  border: 2px solid #ddd;
+  border: 2px solid #E1E8DD;
   border-radius: 6px;
   font-size: 1.2rem;
   &:focus {
-    border-color: #28a745;
+    border-color: #14B67C;
     outline: none;
     box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
   }
@@ -33,7 +33,7 @@ export const Input = styled.input`
 
 export const Button = styled(motion.button)`
   padding: 1.5rem 3rem;
-  background-color: #28a745;
+  background-color: #14B67C;
   border: none;
   color: #fff;
   font-size: 1.3rem;
@@ -41,12 +41,12 @@ export const Button = styled(motion.button)`
   cursor: pointer;
   margin-top: 2rem;
   &:hover {
-    background-color: #218838;
+    background-color: #0B6B3A;
   }
 `;
 
 export const SectionTitle = styled.h3`
-  color: #333;
+  color: #14251C;
   font-size: 1.6rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -69,20 +69,20 @@ export const ActionButton = styled(motion.button)`
 `;
 
 export const AddButton = styled(ActionButton)`
-  background-color: #007bff;
+  background-color: #F5851F;
   &:hover {
-    background-color: #0056b3;
+    background-color: #D96F0C;
   }
 `;
 
 export const RemoveButton = styled(ActionButton)`
-  background-color: #dc3545;
+  background-color: #D1453B;
   display: flex;
   align-items: center;
   gap: 0.5rem;
 
   &:hover {
-    background-color: #c82333;
+    background-color: #A8372F;
   }
 `;
 
@@ -94,8 +94,8 @@ export const MediaToggle = styled.div`
 
 export const ToggleButton = styled.button`
   padding: 0.8rem 1.5rem;
-  background: ${props => props.$active ? '#6c63ff' : '#f1f1f1'};
-  color: ${props => props.$active ? 'white' : '#333'};
+  background: ${props => props.$active ? '#0F9A53' : '#E1E8DD'};
+  color: ${props => props.$active ? 'white' : '#14251C'};
   border: none;
   border-radius: 6px;
   cursor: pointer;
@@ -113,14 +113,14 @@ export const QuestionContainer = styled.div`
   padding: 1.5rem;
   margin-bottom: 2rem;
   border-radius: 8px;
-  background: #f8f9fa;
+  background: #EEF3EA;
 `;
 
 export const RemoveQuestionButton = styled.button`
   position: absolute;
   right: 10px;
   top: 10px;
-  background: #dc3545;
+  background: #D1453B;
   color: white;
   border: none;
   border-radius: 50%;
@@ -142,7 +142,7 @@ export const OptionContainer = styled.div`
 `;
 
 export const RemoveOptionButton = styled.button`
-  background: #dc3545;
+  background: #D1453B;
   color: white;
   border: none;
   border-radius: 50%;
@@ -157,7 +157,7 @@ export const RemoveOptionButton = styled.button`
 `;
 
 export const AddOptionButton = styled(motion.button)`
-  background: #007bff;
+  background: #F5851F;
   color: white;
   border: none;
   padding: 0.5rem 1rem;
@@ -166,24 +166,24 @@ export const AddOptionButton = styled(motion.button)`
   cursor: pointer;
   font-size: 0.9rem;
   &:hover {
-    background: #0056b3;
+    background: #D96F0C;
   }
 `;
 
 // CORREÇÃO: Remover referências ao tema
 export const Select = styled.select`
   padding: 10px;
-  border: 1px solid #ccc;
+  border: 1px solid #E1E8DD;
   border-radius: 4px;
   font-size: 16px;
   margin-top: 8px;
   width: 100%;
   background-color: #fff; /* Valor fixo */
-  color: #000; /* Valor fixo */
+  color: #14251C; /* Valor fixo */
 
   &:focus {
     outline: none;
-    border-color: #28a745; /* Valor fixo */
+    border-color: #14B67C; /* Valor fixo */
   }
 `;
 
@@ -192,5 +192,5 @@ export const CharacterLimitLabel = styled.label`
   display: block;
   margin-top: 15px;
   font-size: 14px;
-  color: #6c757d; /* Valor fixo */
+  color: #566258; /* Valor fixo */
 `;

@@ -7,7 +7,7 @@ const renderPercentageLabel = (props) => {
   const { x, y, width, value } = props;
   if (value === undefined || value === null) return null;
   return (
-    <text x={x + width / 2} y={y - 6} textAnchor="middle" fontSize={13} fontWeight={600} fill="#4b3fd6">
+    <text x={x + width / 2} y={y - 6} textAnchor="middle" fontSize={13} fontWeight={600} fill="#0B6B3A">
       {value}%
     </text>
   );
@@ -31,7 +31,7 @@ const ResponseChart = ({ data }) => {
         <Tooltip
           contentStyle={{
             backgroundColor: '#fff', // White background for the tooltip
-            border: '1px solid #6c63ff', // Border with a color to match the theme
+            border: '1px solid #0F9A53', // Border with a color to match the theme
             borderRadius: '8px', // Rounded corners for the tooltip
             boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)', // Subtle shadow for depth
           }}
@@ -46,7 +46,7 @@ const ResponseChart = ({ data }) => {
         {/* Bar component to show data as bars */}
         <Bar
           dataKey="count" // Bar represents the 'count' from the data
-          fill="#6c63ff" // Fill color for the bars
+          fill="#0F9A53" // Fill color for the bars
           radius={[4, 4, 0, 0]} // Rounded corners for the top of the bars
         >
           <LabelList dataKey="percentage" content={renderPercentageLabel} />

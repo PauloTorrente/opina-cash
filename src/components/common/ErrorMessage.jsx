@@ -22,7 +22,7 @@ const ErrorContainer = styled.div`
 function ErrorMessage({ error }) {
   return (
     <ErrorContainer>
-      <FaExclamationTriangle size={48} color="#e74c3c" />
+      <FaExclamationTriangle size={48} color="#D1453B" />
       <p>{error}</p>
     </ErrorContainer>
   );

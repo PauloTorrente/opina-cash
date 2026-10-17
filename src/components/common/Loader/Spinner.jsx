@@ -9,7 +9,7 @@ const spin = keyframes`
 const Spinner = styled(FaSpinner)`
   animation: ${spin} 1s linear infinite;
   font-size: 2rem;
-  color: #3498db;
+  color: #F5851F;
 `;
 
 export default Spinner;

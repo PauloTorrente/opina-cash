@@ -7,7 +7,7 @@ export const Container = styled.div`
   background: #ffffff;
   padding: 2rem;
   border-radius: 20px;
-  color: #1e293b;
+  color: #14251C;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 `;
 
@@ -15,23 +15,23 @@ export const Title = styled.h2`
   font-size: 1.8rem;
   margin-bottom: 1.5rem;
   text-align: center;
-  color: #1e293b;
+  color: #14251C;
 `;
 
 export const Label = styled.label`
   display: block;
   font-weight: bold;
   margin-bottom: 0.3rem;
-  color: #0f172a;
+  color: #14251C;
 `;
 
 export const Select = styled.select`
   width: 100%;
   padding: 0.75rem;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #0f172a;
+  border: 1px solid #E1E8DD;
+  background: #EEF3EA;
+  color: #14251C;
   font-size: 1rem;
 `;
 
@@ -41,7 +41,7 @@ export const FieldContainer = styled.div`
 
 export const ProgressBar = styled(motion.div)`
   height: 12px;
-  background: #3b82f6;
+  background: #F5851F;
   border-radius: 50px;
 `;
 
@@ -50,13 +50,13 @@ export const ProgressWrapper = styled.div`
   bottom: 0;
   left: 0;
   right: 0;
-  background: #e2e8f0;
+  background: #E1E8DD;
   padding: 0.5rem;
   z-index: 1000;
 `;
 
 export const Message = styled.p`
-  color: #64748b;
+  color: #566258;
   text-align: center;
   margin-top: -1rem;
   margin-bottom: 1.5rem;

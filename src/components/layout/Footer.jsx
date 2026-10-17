@@ -2,11 +2,14 @@ import styled from 'styled-components';
 import { useTranslation } from '../../i18n/LanguageContext';
 
 const Copyright = styled.div`
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  width: 100%;
+  max-width: 640px;
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
 `;
 
 const Footer = () => {

@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { getCsrfToken, setCsrfToken } from '../context/AuthContext';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 // ─── Desserialização segura ───────────────────────────────────────────────────
 const parseQuestions = (questions) => {
@@ -166,7 +167,7 @@ const isQuestionValid = (q, answer, index, allQuestions, responses) => {
 const submitSurveyResponse = async (accessToken, responseData, alreadyRetried = false) => {
   const csrfToken = getCsrfToken();
   const res = await fetch(
-    `https://enova-backend.onrender.com/api/surveys/respond?accessToken=${accessToken}`,
+    `${API_BASE_URL}/surveys/respond?accessToken=${accessToken}`,
     {
       method: 'POST',
       credentials: 'include',
@@ -179,7 +180,7 @@ const submitSurveyResponse = async (accessToken, responseData, alreadyRetried = 
   );
 
   if (!res.ok && (res.status === 401 || res.status === 403) && !alreadyRetried) {
-    const refreshRes = await fetch('https://enova-backend.onrender.com/api/auth/refresh-token', {
+    const refreshRes = await fetch(`${API_BASE_URL}/auth/refresh-token`, {
       method: 'POST',
       credentials: 'include',
     });

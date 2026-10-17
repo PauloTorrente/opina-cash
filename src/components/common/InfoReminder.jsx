@@ -19,7 +19,7 @@ const ReminderOverlay = styled(motion.div)`
 `;
 
 const ReminderCard = styled(motion.div)`
-  background-color: #1e293b;
+  background-color: #14251C;
   color: #ffffff;
   padding: 2.5rem 2rem;
   border-radius: 1rem;
@@ -31,7 +31,7 @@ const ReminderCard = styled(motion.div)`
   transition: all 0.3s ease;
 
   &:hover {
-    background-color: #334155;
+    background-color: #566258;
     transform: scale(1.03);
   }
 
@@ -41,7 +41,7 @@ const ReminderCard = styled(motion.div)`
   }
 
   p {
-    color: #94a3b8;
+    color: #566258;
     font-size: 1rem;
     margin-top: 0.5rem;
   }
@@ -49,7 +49,7 @@ const ReminderCard = styled(motion.div)`
   .icon {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
-    color: #facc15;
+    color: #B8860B;
     animation: bounce 1.5s infinite;
   }
 
@@ -63,12 +63,28 @@ const ReminderCard = styled(motion.div)`
   }
 `;
 
-export default function InfoReminder() {
+// variant: 'basic' (falta teléfono/género, fase 1), 'filtroPreliminar'
+// (fase 1 completa, falta fase 2) o 'surgicalProfiling' (fase 1 y 2
+// completas, falta la Perfilación Quirúrgica / Graffar — fase 3). Ver
+// useIncompleteProfile y useSurgicalProfilingStatus.
+export default function InfoReminder({ variant = 'basic', surveyAccessToken }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
+  const copyKey = {
+    basic: { title: 'infoReminder.title', text: 'infoReminder.text' },
+    filtroPreliminar: { title: 'infoReminder.filtroPreliminarTitle', text: 'infoReminder.filtroPreliminarText' },
+    surgicalProfiling: { title: 'infoReminder.surgicalProfilingTitle', text: 'infoReminder.surgicalProfilingText' },
+  }[variant];
+
+  const target = {
+    basic: '/profile',
+    filtroPreliminar: '/profile/filtro-preliminar',
+    surgicalProfiling: surveyAccessToken ? `/survey/${surveyAccessToken}` : null,
+  }[variant];
+
   const handleClick = () => {
-    navigate('/profile');
+    if (target) navigate(target);
   };
 
   return (
@@ -86,8 +102,8 @@ export default function InfoReminder() {
         onClick={handleClick}
       >
         <FaGift className="icon" />
-        <h3>{t('infoReminder.title')}</h3>
-        <p>{t('infoReminder.text')}</p>
+        <h3>{t(copyKey.title)}</h3>
+        <p>{t(copyKey.text)}</p>
       </ReminderCard>
     </ReminderOverlay>
   );

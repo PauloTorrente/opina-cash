@@ -98,14 +98,14 @@ function Dashboard() {
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>${t('dashboard.report.title')} - ${new Date().toLocaleDateString()}</title>
         <style>
-          body { font-family: Arial, sans-serif; margin: 0; padding: 20px; color: #333; }
+          body { font-family: Arial, sans-serif; margin: 0; padding: 20px; color: #14251C; }
           .container { max-width: 1200px; margin: 0 auto; }
           .header { margin-bottom: 20px; }
           table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-          th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-          th { background-color: #f2f2f2; }
-          .filters-info { margin: 15px 0; padding: 10px; background: #f8f8f8; }
-          .timestamp { text-align: right; font-size: 0.9em; color: #666; }
+          th, td { border: 1px solid #E1E8DD; padding: 8px; text-align: left; }
+          th { background-color: #EEF3EA; }
+          .filters-info { margin: 15px 0; padding: 10px; background: #EEF3EA; }
+          .timestamp { text-align: right; font-size: 0.9em; color: #566258; }
         </style>
       </head>
       <body>

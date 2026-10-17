@@ -7,6 +7,8 @@ import {
   NavbarContainer,
   Brand,
   LeftSection,
+  RightSection,
+  WalletBadge,
   Hamburger,
   Sidebar,
   Overlay,
@@ -16,6 +18,8 @@ import {
   LanguageOption,
   LogoutButton,
 } from './Navbar.styles';
+
+const formatWalletBalance = (balance) => `Bs. ${Number(balance || 0).toFixed(2)}`;
 
 const sidebarVariants = {
   hidden: { x: '-100%', y: 30, opacity: 0 },
@@ -75,6 +79,14 @@ const Navbar = () => {
             <div />
           </Hamburger>
         </LeftSection>
+
+        {user && (
+          <RightSection>
+            <WalletBadge as={Link} to="/profile" title={t('navbar.myProfile')}>
+              💰 {formatWalletBalance(user.walletBalance)}
+            </WalletBadge>
+          </RightSection>
+        )}
       </NavbarContainer>
 
       <AnimatePresence>

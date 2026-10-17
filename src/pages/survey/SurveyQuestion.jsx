@@ -2,7 +2,7 @@ import React from 'react';
 import {
   QuestionContainer, QuestionText, MediaContainer, ResponsiveImage,
   ResponsiveVideo, OptionsContainer, RadioInput, StyledCheckbox,
-  OptionalItem, OptionLabel, DisabledHint, OtherInputWrapper,
+  OptionalItem, OptionLabel, DisabledHint, OtherInputWrapper, ScaleEmoji,
   LimitRow, LimitTrack, LimitFill, LimitCount, LimitWarning,
   InputFieldStyled, TypeBadge, QuestionHeaderRow, RequiredBadge,
 } from '../../components/survey/Survey.styles.jsx';
@@ -150,6 +150,30 @@ const detectScaleLabels = (question) => {
   };
 };
 
+// Face emoji for 1-5 sentiment-style scales (satisfacción/calidad/acuerdo)
+// — "poner la opción típica de los rostros... para demostrar el nivel de
+// satisfacción" from the meeting. Deliberately narrower than
+// detectScaleLabels: frequency/probability/importance scales don't read
+// well as faces ("¿con qué frecuencia?" isn't a happy/sad question), so
+// those keep text-only labels.
+const SENTIMENT_EMOJIS = ['😠', '🙁', '😐', '🙂', '😄'];
+
+const detectScaleEmoji = (question) => {
+  const text = (question.question || '').toLowerCase();
+  const opts = question.options || [];
+  const numericOpts = opts.map(o => String(o).trim());
+  const isScale5 = numericOpts.length === 5 && numericOpts.every((o, i) => o === String(i + 1));
+  if (!isScale5) return null;
+
+  const isSentiment =
+    text.includes('satisfeit') || text.includes('satisfaç') || text.includes('satisfech') || text.includes('satisfacci') ||
+    text.includes('concord') || text.includes('discord') || text.includes('acuerdo') || text.includes('desacuerdo') ||
+    text.includes('qualidade') || text.includes('avaliaria') || text.includes('avalia') ||
+    text.includes('calidad') || text.includes('calificación') || text.includes('calific') || text.includes('excelente');
+
+  return isSentiment ? SENTIMENT_EMOJIS : null;
+};
+
 // ─── PROBLEMA 7: helpers ──────────────────────────────────────────────────────
 const isConditionalOnOtro = (q) => {
   const text = (q.question || '').toLowerCase();
@@ -228,6 +252,7 @@ const SurveyQuestion = ({
 
   // PROBLEMA 2: labels de escala
   const scaleLabels = detectScaleLabels(question);
+  const scaleEmoji = detectScaleEmoji(question);
   const horizontalScale = isHorizontalScaleQuestion(question, isMultipleSelection, hasOtherOption);
 
   const isOptionSelected = (option) => {
@@ -252,10 +277,10 @@ const SurveyQuestion = ({
 
   // Badge de tipo
   const typeBadge = (() => {
-    if (question.type === 'text') return { icon: <FaKeyboard size={12} />, label: t('surveyQuestion.typeOpenAnswer'), color: '#17a2b8' };
-    if (isMultipleSelection && limit) return { icon: <FaCheckCircle size={12} />, label: t('surveyQuestion.typeMultipleWithLimit', { limit }), color: '#dc3545' };
-    if (isMultipleSelection) return { icon: <FaCheckCircle size={12} />, label: t('surveyQuestion.typeMultiple'), color: '#28a745' };
-    return { icon: <FaRegCircle size={12} />, label: t('surveyQuestion.typeSingle'), color: '#007bff' };
+    if (question.type === 'text') return { icon: <FaKeyboard size={12} />, label: t('surveyQuestion.typeOpenAnswer'), color: '#F5851F' };
+    if (isMultipleSelection && limit) return { icon: <FaCheckCircle size={12} />, label: t('surveyQuestion.typeMultipleWithLimit', { limit }), color: '#D1453B' };
+    if (isMultipleSelection) return { icon: <FaCheckCircle size={12} />, label: t('surveyQuestion.typeMultiple'), color: '#14B67C' };
+    return { icon: <FaRegCircle size={12} />, label: t('surveyQuestion.typeSingle'), color: '#F5851F' };
   })();
 
   return (
@@ -333,6 +358,7 @@ const SurveyQuestion = ({
               const displayLabel = scaleLabels ? (scaleLabels[option] ?? option) : option;
               return (
                 <OptionalItem key={idx} $selected={selected} $disabled={!canSel} $compact={horizontalScale}>
+                  {scaleEmoji && <ScaleEmoji>{scaleEmoji[Number(option) - 1]}</ScaleEmoji>}
                   {isMultipleSelection
                     ? <StyledCheckbox type="checkbox" checked={selected} onChange={() => handleOptionWithLimit(option)} disabled={!canSel} />
                     : <RadioInput type="radio" name={`q-${question.questionId}`} checked={selected} onChange={() => handleOptionWithLimit(option)} />

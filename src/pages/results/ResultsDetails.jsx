@@ -5,6 +5,7 @@ import CommentSection from '../../components/results/CommentSection';
 import StatisticsSection from '../../components/results/StatisticsSection';
 import { processChartData } from '../../utils/processChartData';
 import { useTranslation } from '../../i18n/LanguageContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 const DetailsContainer = styled.div`
   padding: 2rem;
@@ -18,7 +19,7 @@ const DetailsContainer = styled.div`
 const Title = styled.h1`
   font-size: 2rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #14251C;
   margin-bottom: 1rem;
   display: flex;
   justify-content: space-between;
@@ -26,7 +27,7 @@ const Title = styled.h1`
 `;
 
 const ExportButton = styled.button`
-  background-color: #6c63ff;
+  background-color: #0F9A53;
   color: white;
   border: none;
   padding: 0.5rem 1rem;
@@ -36,7 +37,7 @@ const ExportButton = styled.button`
   transition: background-color 0.2s ease;
 
   &:hover {
-    background-color: #5a52e0;
+    background-color: #0B6B3A;
   }
 `;
 
@@ -79,7 +80,7 @@ const ResultsDetails = ({ responses, survey }) => {
   // Função para exportar as respostas para Excel
   const handleExport = async () => {
     try {
-      const response = await fetch(`https://enova-backend.onrender.com/api/results/export/${survey.id}`, {
+      const response = await fetch(`${API_BASE_URL}/results/export/${survey.id}`, {
         credentials: 'include',
       });
 

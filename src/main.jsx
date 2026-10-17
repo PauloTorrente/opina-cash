@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { StyledComponentsProvider } from './styles/StyledComponentsConfig';
 import { LanguageProvider } from './i18n/LanguageContext';
+import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

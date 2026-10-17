@@ -26,15 +26,15 @@ const ClearButton = styled.button`
   gap: 0.3rem;
   padding: 0.4rem 0.8rem;
   background: none;
-  border: 1px solid #e74c3c;
-  color: #e74c3c;
+  border: 1px solid #D1453B;
+  color: #D1453B;
   border-radius: 20px;
   cursor: pointer;
   font-size: 0.9rem;
   transition: all 0.2s ease;
 
   &:hover {
-    background: #ffe9e7;
+    background: #FBEAE8;
   }
 `;
 

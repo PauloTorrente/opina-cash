@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 // `t` is the translation function from useTranslation() — this is a plain
 // function (not a component/hook), so the caller must pass it in explicitly.
@@ -11,7 +12,7 @@ export const handleRegisterSubmit = async (formData, setErrors, setShowSuccessMo
     }
 
     // Send POST request to register the user
-    const response = await axios.post('https://enova-backend.onrender.com/api/auth/register', {
+    const response = await axios.post(`${API_BASE_URL}/auth/register`, {
       email: formData.email,
       password: formData.password,
       firstName: formData.firstName,

@@ -35,7 +35,7 @@ export const ModalContent = styled(motion.div)`
     left: -2px;
     right: -2px;
     bottom: -2px;
-    background: linear-gradient(45deg, #6c63ff, #00ccff);
+    background: linear-gradient(45deg, #0F9A53, #F5851F);
     z-index: -1;
     border-radius: 25px;
     opacity: 0.3;
@@ -48,11 +48,11 @@ export const ModalContent = styled(motion.div)`
 `;
 
 export const ModalTitle = styled.h2`
-  color: #1e293b;
+  color: #14251C;
   margin-bottom: 1.5rem;
   font-size: 1.8rem;
   font-weight: 700;
-  background: linear-gradient(45deg, #6c63ff, #00ccff);
+  background: linear-gradient(45deg, #0F9A53, #F5851F);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -63,7 +63,7 @@ export const ModalTitle = styled.h2`
 `;
 
 export const ModalButton = styled(motion.button)`
-  background: linear-gradient(45deg, #6c63ff, #00ccff);
+  background: linear-gradient(45deg, #0F9A53, #F5851F);
   color: white;
   font-size: 1rem;
   padding: 1rem 2rem;
@@ -76,7 +76,7 @@ export const ModalButton = styled(motion.button)`
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(15, 154, 83, 0.3);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -89,7 +89,7 @@ export const ModalButton = styled(motion.button)`
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(45deg, #00ccff, #6c63ff);
+    background: linear-gradient(45deg, #F5851F, #0F9A53);
     z-index: -1;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -100,13 +100,13 @@ export const ModalButton = styled(motion.button)`
   }
 
   &:hover {
-    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+    box-shadow: 0 6px 20px rgba(15, 154, 83, 0.4);
     transform: translateY(-2px);
   }
 `;
 
 export const CountdownText = styled(motion.p)`
-  color: #64748b;
+  color: #566258;
   font-size: 1rem;
   margin-top: 1.5rem;
   font-weight: 500;
@@ -126,8 +126,8 @@ export const IconWrapper = styled(motion.div)`
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.5rem;
-  background: linear-gradient(45deg, rgba(108, 99, 255, 0.1), rgba(0, 204, 255, 0.1));
-  color: #6c63ff;
+  background: linear-gradient(45deg, rgba(15, 154, 83, 0.1), rgba(245, 133, 31, 0.1));
+  color: #0F9A53;
   font-size: 2.5rem;
 `;
 
@@ -145,7 +145,7 @@ export const InfoCard = styled(motion.div)`
     display: flex;
     align-items: flex-start;
     gap: 0.5rem;
-    color: #475569;
+    color: #566258;
     font-size: 0.95rem;
     line-height: 1.5;
   }

@@ -1,5 +1,5 @@
 import React, { useContext, useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import {
   LoadingWrapper, LoadingSpinnerLarge, LoadingText,
   StatePageWrapper, StateCard, StateIcon, StateTitle, StateMessage, HomeButton
@@ -12,6 +12,7 @@ import SurveyAlreadyResponded from './SurveyAlreadyResponded';
 import SurveyResponseLimitReached from './SurveyResponseLimitReached';
 import SurveyThankYou from './SurveyThankYou';
 import { useTranslation } from '../../i18n/LanguageContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 // ─── Verificação se o usuário já respondeu ────────────────────────────────────
 const checkAlreadyResponded = async (accessToken) => {
@@ -24,7 +25,7 @@ const checkAlreadyResponded = async (accessToken) => {
     // Tentamos o POST com corpo vazio — o backend retorna 400 "already responded"
     // se o user já respondeu, antes de qualquer validação de payload.
     const res = await fetch(
-      `https://enova-backend.onrender.com/api/surveys/respond?accessToken=${accessToken}`,
+      `${API_BASE_URL}/surveys/respond?accessToken=${accessToken}`,
       {
         method: 'POST',
         credentials: 'include',
@@ -51,9 +52,14 @@ const Survey = () => {
   const { t, language } = useTranslation();
   const navigate    = useNavigate();
   const location    = useLocation();
-  const { user }    = useContext(AuthContext);
+  const { accessToken: accessTokenFromPath } = useParams();
+  const { user, refreshUser } = useContext(AuthContext);
   const profileStatus = useIncompleteProfile();
-  const accessToken = new URLSearchParams(location.search).get('accessToken');
+  // Enova Pulse's "copiar enlace" generates /survey/<token> (path form —
+  // see Enova-Pulse's handleCopyLink); /survey/respond?accessToken=...
+  // (query form) is kept for any link already shared with that shape.
+  // Path param wins when both are somehow present.
+  const accessToken = accessTokenFromPath || new URLSearchParams(location.search).get('accessToken');
 
   const [hasResponded,         setHasResponded]         = useState(false);
   const [justSubmitted,        setJustSubmitted]        = useState(false);
@@ -93,7 +99,7 @@ const Survey = () => {
     return (
       <StatePageWrapper>
         <StateCard>
-          <StateIcon $bg="linear-gradient(135deg,#EF4444,#F87171)" $shadow="0 8px 24px rgba(239,68,68,0.3)">❌</StateIcon>
+          <StateIcon $bg="linear-gradient(135deg,#D1453B,#D1453B)" $shadow="0 8px 24px rgba(239,68,68,0.3)">❌</StateIcon>
           <StateTitle>{t('survey.errorTitle')}</StateTitle>
           <StateMessage>{error}</StateMessage>
           <HomeButton onClick={() => window.location.reload()}>{t('survey.retry')}</HomeButton>
@@ -106,7 +112,7 @@ const Survey = () => {
     return (
       <StatePageWrapper>
         <StateCard>
-          <StateIcon $bg="linear-gradient(135deg,#94A3B8,#CBD5E1)" $shadow="0 8px 24px rgba(148,163,184,0.3)">🔍</StateIcon>
+          <StateIcon $bg="linear-gradient(135deg,#566258,#E1E8DD)" $shadow="0 8px 24px rgba(148,163,184,0.3)">🔍</StateIcon>
           <StateTitle>{t('survey.notFoundTitle')}</StateTitle>
           <StateMessage>{t('survey.notFoundMessage')}</StateMessage>
           <HomeButton onClick={() => navigate('/')}>{t('survey.goHome')}</HomeButton>
@@ -119,7 +125,7 @@ const Survey = () => {
     return (
       <StatePageWrapper>
         <StateCard>
-          <StateIcon $bg="linear-gradient(135deg,#5B4FE9,#7C3AED)" $shadow="0 8px 24px rgba(91,79,233,0.3)">🔐</StateIcon>
+          <StateIcon $bg="linear-gradient(135deg,#0F9A53,#0B6B3A)" $shadow="0 8px 24px rgba(15, 154, 83,0.3)">🔐</StateIcon>
           <StateTitle>{t('survey.authRequiredTitle')}</StateTitle>
           <StateMessage>{t('survey.authRequiredMessage')}</StateMessage>
           <HomeButton onClick={() => navigate('/login')}>{t('survey.goLogin')}</HomeButton>
@@ -136,7 +142,7 @@ const Survey = () => {
     return (
       <StatePageWrapper>
         <StateCard>
-          <StateIcon $bg="linear-gradient(135deg,#5B4FE9,#7C3AED)" $shadow="0 8px 24px rgba(91,79,233,0.3)">📝</StateIcon>
+          <StateIcon $bg="linear-gradient(135deg,#0F9A53,#0B6B3A)" $shadow="0 8px 24px rgba(15, 154, 83,0.3)">📝</StateIcon>
           <StateTitle>{t('survey.profileRequiredTitle')}</StateTitle>
           <StateMessage>{t('survey.profileRequiredMessage')}</StateMessage>
           <HomeButton onClick={() => navigate('/profile')}>{t('survey.goProfile')}</HomeButton>
@@ -159,7 +165,7 @@ const Survey = () => {
     return (
       <StatePageWrapper>
         <StateCard>
-          <StateIcon $bg="linear-gradient(135deg,#F59E0B,#FCD34D)" $shadow="0 8px 24px rgba(245,158,11,0.3)">⏰</StateIcon>
+          <StateIcon $bg="linear-gradient(135deg,#B8860B,#B8860B)" $shadow="0 8px 24px rgba(245,158,11,0.3)">⏰</StateIcon>
           <StateTitle>{t('survey.expiredTitle')}</StateTitle>
           <StateMessage>
             {t('survey.expiredMessage', {
@@ -177,7 +183,12 @@ const Survey = () => {
       survey={survey}
       accessToken={accessToken}
       userId={user.userId}
-      onResponseSuccess={() => setJustSubmitted(true)}
+      onResponseSuccess={() => {
+        setJustSubmitted(true);
+        // The reward just landed in the wallet server-side — refresh so the
+        // badge in the navbar shows the new balance without a page reload.
+        refreshUser().catch(() => {});
+      }}
       onResponseError={(err) => {
         const msg = typeof err === 'string' ? err : err?.message || '';
         if (msg.includes('already responded') || msg.includes('ALREADY_RESPONDED')) {

@@ -7,6 +7,7 @@ import { SkeletonLoader } from '../../components/common/Card/SkeletonCard';
 import styled from 'styled-components';
 import AuthContext from '../../context/AuthContext';
 import { useTranslation } from '../../i18n/LanguageContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 const Container = styled.div`
   padding: 2rem;
@@ -36,7 +37,7 @@ const Results = () => {
   useEffect(() => {
     const fetchSurveys = async () => {
       try {
-        const response = await fetch('https://enova-backend.onrender.com/api/surveys/active', {
+        const response = await fetch(`${API_BASE_URL}/surveys/active`, {
           credentials: 'include',
         });
 
@@ -62,7 +63,7 @@ const Results = () => {
     if (surveyId && user?.role === 'Admin') {
       const fetchResponses = async () => {
         try {
-          const response = await fetch(`https://enova-backend.onrender.com/api/results/survey/${surveyId}`, {
+          const response = await fetch(`${API_BASE_URL}/results/survey/${surveyId}`, {
             credentials: 'include',
           });
 

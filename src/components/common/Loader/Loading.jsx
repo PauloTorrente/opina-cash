@@ -23,7 +23,7 @@ const LoadingContainer = styled.div`
 const Spinner = styled(FaSpinner)`
   animation: ${spin} 1s linear infinite;
   font-size: 2rem;
-  color: #3498db;
+  color: #F5851F;
 `;
 
 function Loading({ message }) {

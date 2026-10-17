@@ -10,7 +10,7 @@ import { useTranslation } from '../../i18n/LanguageContext';
 const MainContainer = styled.div`
   width: 100%;
   min-height: 100vh;
-  background-color: ${props => props.isDesktop ? '#f8f9fa' : '#fff5f8'};
+  background-color: ${props => props.isDesktop ? '#EEF3EA' : '#EEF3EA'};
   display: flex;
   justify-content: center;
   align-items: center;
@@ -23,7 +23,7 @@ const FormContainer = styled.div`
   background-color: white;
   border-radius: ${props => props.isDesktop ? '20px' : '16px'};
   box-shadow: ${props => props.isDesktop 
-    ? '0 10px 40px rgba(0, 0, 0, 0.1), 0 0 20px rgba(108, 99, 255, 0.05)' 
+    ? '0 10px 40px rgba(0, 0, 0, 0.1), 0 0 20px rgba(15, 154, 83, 0.05)' 
     : '0 4px 12px rgba(0, 0, 0, 0.08)'};
   padding: ${props => props.isDesktop ? '3rem' : '1.5rem'};
   width: 100%;
@@ -43,7 +43,7 @@ const FormContainer = styled.div`
 
 const FormTitle = styled.h2`
   text-align: center;
-  color: #6c63ff;
+  color: #0F9A53;
   margin-bottom: ${props => props.isDesktop ? '2rem' : '1.5rem'};
   font-size: ${props => props.isDesktop ? '2.2rem' : '1.8rem'};
   font-weight: ${props => props.isDesktop ? '600' : '500'};
@@ -55,7 +55,7 @@ const FormTitle = styled.h2`
 
 const FormSubtitle = styled.p`
   text-align: center;
-  color: #666;
+  color: #566258;
   margin-bottom: ${props => props.isDesktop ? '2.5rem' : '1.5rem'};
   font-size: ${props => props.isDesktop ? '1.1rem' : '0.95rem'};
   line-height: 1.5;
@@ -68,21 +68,21 @@ const Form = styled.form`
 `;
 
 const SuccessMessage = styled.p`
-  color: #4CAF50;
+  color: #14B67C;
   text-align: center;
   margin: ${props => props.isDesktop ? '1.5rem 0' : '1rem 0'};
   padding: ${props => props.isDesktop ? '1rem' : '0.8rem'};
-  background-color: rgba(76, 175, 80, 0.1);
+  background-color: rgba(20, 182, 124, 0.12);
   border-radius: 8px;
   font-size: ${props => props.isDesktop ? '1rem' : '0.9rem'};
 `;
 
 const ErrorMessage = styled.p`
-  color: #ff4d4d;
+  color: #D1453B;
   text-align: center;
   margin: ${props => props.isDesktop ? '1.5rem 0' : '1rem 0'};
   padding: ${props => props.isDesktop ? '1rem' : '0.8rem'};
-  background-color: rgba(255, 77, 77, 0.1);
+  background-color: rgba(209, 69, 59, 0.1);
   border-radius: 8px;
   font-size: ${props => props.isDesktop ? '1rem' : '0.9rem'};
 `;
@@ -91,17 +91,17 @@ const LoginLink = styled.div`
   text-align: center;
   margin-top: ${props => props.isDesktop ? '2rem' : '1.5rem'};
   padding-top: ${props => props.isDesktop ? '1.5rem' : '1rem'};
-  border-top: 1px solid #eee;
+  border-top: 1px solid #E1E8DD;
   
   a {
-    color: #6c63ff;
+    color: #0F9A53;
     text-decoration: none;
     font-weight: 500;
     font-size: ${props => props.isDesktop ? '1rem' : '0.95rem'};
     transition: color 0.2s;
     
     &:hover {
-      color: #5752d4;
+      color: #0B6B3A;
       text-decoration: underline;
     }
   }
@@ -116,14 +116,14 @@ const DecorativeIcon = styled.div`
   .icon-circle {
     width: 80px;
     height: 80px;
-    background: linear-gradient(135deg, #6c63ff, #8a84ff);
+    background: linear-gradient(135deg, #0F9A53, #3DBE82);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     font-size: 2rem;
-    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.3);
+    box-shadow: 0 6px 20px rgba(15, 154, 83, 0.3);
   }
 `;
 

@@ -23,14 +23,14 @@ const Card = styled(motion.div)`
 const Title = styled.h3`
   font-size: 1.25rem; // Set font size for the title
   font-weight: 600; // Make the title bold
-  color: #1a1a1a; // Dark gray color for the title
+  color: #14251C; // Dark gray color for the title
   margin-bottom: 0.5rem; // Space below the title
 `;
 
 // Styled component for the description text in the card
 const Description = styled.p`
   font-size: 0.875rem; // Smaller font size for the description
-  color: #666; // Light gray color for the description
+  color: #566258; // Light gray color for the description
   margin-bottom: 1rem; // Add space below the description
 `;
 
@@ -40,7 +40,7 @@ const Meta = styled.div`
   justify-content: space-between; // Space out the content evenly
   align-items: center; // Vertically center the items
   font-size: 0.875rem; // Smaller font size
-  color: #888; // Light gray color for meta info
+  color: #566258; // Light gray color for meta info
 `;
 
 // SurveyCard component that displays survey details

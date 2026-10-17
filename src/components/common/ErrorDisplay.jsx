@@ -3,8 +3,8 @@ import styled from 'styled-components';
 
 // Styled container to display error messages
 const ErrorContainer = styled.div`
-  background-color: #ffe6e6; // Light red background for error messages
-  border: 1px solid #ff4d4d; // Red border to highlight the error
+  background-color: #FBEAE8; // Light red background for error messages
+  border: 1px solid #D1453B; // Red border to highlight the error
   border-radius: 8px; // Rounded corners for the error box
   padding: 1rem; // Padding inside the box for spacing
   margin: 1rem 0; // Margin to separate from other content
@@ -20,7 +20,7 @@ const ErrorList = styled.ul`
 
 // Styled list item for each individual error message
 const ErrorItem = styled.li`
-  color: #ff4d4d; // Red color for error text
+  color: #D1453B; // Red color for error text
   font-size: 0.9rem; // Smaller font size for the error messages
   margin: 0.5rem 0; // Margin between individual error items
 `;

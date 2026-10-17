@@ -20,8 +20,8 @@ const fadeUp = keyframes`
 `;
 
 const NeverBanner = styled.div`
-  background: linear-gradient(135deg, #FFF7ED, #FEF3C7);
-  border: 1.5px solid #FCD34D;
+  background: linear-gradient(135deg, #FAF1DD, #FAF1DD);
+  border: 1.5px solid #B8860B;
   border-radius: 16px;
   padding: 20px 20px;
   margin: 8px 0 16px;
@@ -32,7 +32,7 @@ const NeverBanner = styled.div`
   .title {
     font-size: 1rem;
     font-weight: 700;
-    color: #92400E;
+    color: #78350F;
     margin-bottom: 6px;
   }
   .sub {

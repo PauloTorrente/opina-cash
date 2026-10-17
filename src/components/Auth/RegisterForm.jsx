@@ -14,7 +14,7 @@ const MainContainer = styled.div`
   justify-content: center;
   align-items: center; /* SEMPRE centralizado */
   min-height: 100vh; /* SEMPRE ocupa toda a altura */
-  background-color: ${props => props.isDesktop ? '#f8f9fa' : '#fff5f8'};
+  background-color: var(--surface-2);
   padding: ${props => props.isDesktop ? '3rem 1rem' : '1rem'};
   box-sizing: border-box;
 `;
@@ -25,11 +25,10 @@ const FormContainer = styled.div`
   max-width: ${props => props.isDesktop ? '650px' : '100%'}; /* Mobile: 100% */
   margin: 0 auto;
   padding: ${props => props.isDesktop ? '3.5rem' : '1.5rem'};
-  background-color: white;
-  border-radius: ${props => props.isDesktop ? '24px' : '12px'};
-  box-shadow: ${props => props.isDesktop 
-    ? '0 15px 50px rgba(0, 0, 0, 0.12), 0 5px 20px rgba(108, 99, 255, 0.08)' 
-    : '0 4px 15px rgba(0, 0, 0, 0.08)'};
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: ${props => props.isDesktop ? 'var(--r-lg)' : 'var(--r)'};
+  box-shadow: var(--shadow-lift);
   transition: all 0.3s ease;
   box-sizing: border-box;
 
@@ -58,7 +57,7 @@ const FormContainer = styled.div`
 // Styled title for the form
 const FormTitle = styled.h2`
   text-align: center;
-  color: #6c63ff;
+  color: var(--brand);
   margin-bottom: ${props => props.isDesktop ? '2.5rem' : '1.5rem'};
   font-size: ${props => props.isDesktop ? '2.4rem' : '1.6rem'};
   font-weight: ${props => props.isDesktop ? '600' : '500'};
@@ -75,7 +74,7 @@ const FormTitle = styled.h2`
 
 const FormSubtitle = styled.p`
   text-align: center;
-  color: #666;
+  color: var(--muted);
   margin-bottom: ${props => props.isDesktop ? '2.5rem' : '1.5rem'};
   font-size: ${props => props.isDesktop ? '1.1rem' : '0.95rem'};
   line-height: 1.5;
@@ -111,8 +110,8 @@ const TermsContainer = styled.div`
   justify-content: ${props => props.isDesktop ? 'flex-start' : 'center'};
   margin: ${props => props.isDesktop ? '2rem 0' : '1rem 0'};
   padding: ${props => props.isDesktop ? '1rem' : '0.8rem'};
-  background-color: ${props => props.isDesktop ? '#f8f9ff' : '#f9f9f9'};
-  border-radius: ${props => props.isDesktop ? '12px' : '8px'};
+  background-color: var(--surface-2);
+  border-radius: ${props => props.isDesktop ? 'var(--r)' : '8px'};
   width: 100%;
   box-sizing: border-box;
   
@@ -128,25 +127,24 @@ const Checkbox = styled.input`
   min-width: ${props => props.isDesktop ? '20px' : '18px'};
   min-height: ${props => props.isDesktop ? '20px' : '18px'};
   cursor: pointer;
-  
+
   &:checked {
-    accent-color: #6c63ff;
+    accent-color: var(--brand);
   }
 `;
 
 // Styled link to terms and conditions
 const TermsLink = styled.a`
   font-size: ${props => props.isDesktop ? '1rem' : '0.9rem'};
-  color: #6c63ff;
+  color: var(--brand-deep);
   cursor: pointer;
   text-decoration: none;
-  font-weight: ${props => props.isDesktop ? '500' : 'normal'};
+  font-weight: ${props => props.isDesktop ? '600' : '500'};
   line-height: 1.4;
   word-break: break-word;
-  
+
   &:hover {
     text-decoration: underline;
-    color: #5752d4;
   }
 `;
 
@@ -166,13 +164,13 @@ const DecorativeHeader = styled.div`
   .icon-wrapper {
     width: 70px;
     height: 70px;
-    background: linear-gradient(135deg, #6c63ff, #8a84ff);
+    background: linear-gradient(135deg, var(--brand), var(--brand-light));
     border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 1.5rem;
-    box-shadow: 0 8px 25px rgba(108, 99, 255, 0.25);
+    box-shadow: 0 8px 25px rgba(15, 154, 83, 0.25);
     
     svg {
       width: 32px;

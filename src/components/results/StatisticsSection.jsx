@@ -27,7 +27,7 @@ const Container = styled(motion.div)`
 const Title = styled.h2`
   font-size: 1.5rem; // Size of the title text
   font-weight: 600; // Make the title bold
-  color: #1a1a1a; // Dark color for the title
+  color: #14251C; // Dark color for the title
   margin-bottom: 1.5rem; // Space below the title
 `;
 
@@ -35,7 +35,7 @@ const Title = styled.h2`
 const StatItem = styled(motion.div)`
   margin-bottom: 1.25rem; // Space between stat items
   padding: 1rem; // Padding inside each stat item
-  background-color: #f8f9fa; // Light gray background for the item
+  background-color: #EEF3EA; // Light gray background for the item
   border-radius: 8px; // Rounded corners for each item
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); // Light shadow around the item
 `;
@@ -43,7 +43,7 @@ const StatItem = styled(motion.div)`
 // Styled label for each stat
 const StatLabel = styled.span`
   font-size: 1rem; // Size of the label text
-  color: #666; // Medium gray color for the label
+  color: #566258; // Medium gray color for the label
   display: block; // Make it a block element for spacing
   margin-bottom: 0.5rem; // Space below the label
 `;
@@ -52,7 +52,7 @@ const StatLabel = styled.span`
 const StatValue = styled.span`
   font-size: 1.25rem; // Larger size for the value
   font-weight: 500; // Semi-bold text for the value
-  color: #1a1a1a; // Dark color for the value
+  color: #14251C; // Dark color for the value
 `;
 
 // Una fila del desglose: opción de respuesta + su porcentaje sobre el total
@@ -65,16 +65,16 @@ const BreakdownRow = styled.div`
   gap: 0.75rem;
   padding: 0.4rem 0;
   font-size: 0.92rem;
-  color: #374151;
+  color: #566258;
 
   &:not(:last-child) {
-    border-bottom: 1px solid #eef0f4;
+    border-bottom: 1px solid #E1E8DD;
   }
 `;
 
 const BreakdownPct = styled.span`
   font-weight: 700;
-  color: #6c63ff;
+  color: #0F9A53;
   white-space: nowrap;
 `;
 

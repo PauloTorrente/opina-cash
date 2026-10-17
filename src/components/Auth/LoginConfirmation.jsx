@@ -10,7 +10,7 @@ const FullScreenOverlay = styled(motion.div)`
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: #f8f9fa;
+  background-color: #EEF3EA;
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -26,8 +26,8 @@ const Logo = styled.img`
 `;
 
 const Title = styled.h1`
-  font-family: 'Poppins', sans-serif;
-  color: #6c63ff;
+  font-family: 'Archivo', sans-serif;
+  color: #0F9A53;
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
@@ -48,7 +48,7 @@ const Message = styled.div`
 
   p {
     font-size: 1.1rem;
-    color: #555;
+    color: #566258;
     margin-bottom: 1.5rem;
     line-height: 1.6;
   }
@@ -61,7 +61,7 @@ const WhatsappIcon = styled.div`
 `;
 
 const ContinueButton = styled.button`
-  background-color: #6c63ff;
+  background-color: #0F9A53;
   color: white;
   border: none;
   padding: 1rem 2rem;
@@ -72,7 +72,7 @@ const ContinueButton = styled.button`
   transition: all 0.3s ease;
 
   &:hover {
-    background-color: #574bff;
+    background-color: #0F9A53;
     transform: translateY(-2px);
   }
 `;

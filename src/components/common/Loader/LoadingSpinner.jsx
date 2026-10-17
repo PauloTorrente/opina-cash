@@ -14,7 +14,7 @@ const rotate = keyframes`
 // Styled div for the spinner
 const Spinner = styled.div`
   border: 4px solid rgba(0, 0, 0, 0.1); // Light gray border around the spinner
-  border-top: 4px solid #6c63ff; // Purple border on top for the spinning effect
+  border-top: 4px solid #0F9A53; // Purple border on top for the spinning effect
   border-radius: 50%; // Makes the div circular
   width: 40px; // Set the width of the spinner
   height: 40px; // Set the height of the spinner (same as width to keep it circular)

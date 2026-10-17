@@ -28,7 +28,7 @@ const FilterTitle = styled.h3`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #2c3e50;
+  color: #14251C;
 `;
 
 const FilterGroup = styled.div`
@@ -37,7 +37,7 @@ const FilterGroup = styled.div`
 
 const FilterGroupTitle = styled.h4`
   margin: 0 0 0.8rem 0;
-  color: #7f8c8d;
+  color: #566258;
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -52,9 +52,9 @@ const FilterOptions = styled.div`
 const FilterButton = styled.button`
   padding: 0.5rem 1rem;
   border-radius: 20px;
-  border: 1px solid ${props => props.active ? '#3498db' : '#ecf0f1'};
+  border: 1px solid ${props => props.active ? '#F5851F' : '#E1E8DD'};
   background: ${props => props.active ? '#e1f0fa' : 'white'};
-  color: ${props => props.active ? '#3498db' : '#7f8c8d'};
+  color: ${props => props.active ? '#F5851F' : '#566258'};
   cursor: pointer;
   transition: all 0.2s ease;
   font-size: 0.9rem;
@@ -63,8 +63,8 @@ const FilterButton = styled.button`
   gap: 0.3rem;
 
   &:hover {
-    border-color: #3498db;
-    color: #3498db;
+    border-color: #F5851F;
+    color: #F5851F;
   }
 `;
 
@@ -72,7 +72,7 @@ const ClearButton = styled.button`
   padding: 0.5rem 1rem;
   border-radius: 6px;
   border: none;
-  background: #e74c3c;
+  background: #D1453B;
   color: white;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -82,7 +82,7 @@ const ClearButton = styled.button`
   gap: 0.3rem;
 
   &:hover {
-    background: #c0392b;
+    background: #A8372F;
   }
 `;
 
@@ -95,7 +95,7 @@ const RangeContainer = styled.div`
 const RangeInput = styled.input`
   flex: 1;
   padding: 0.5rem;
-  border: 1px solid #ecf0f1;
+  border: 1px solid #E1E8DD;
   border-radius: 6px;
   font-size: 0.9rem;
 `;

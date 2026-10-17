@@ -5,13 +5,13 @@ const InputField = styled.input`
   box-sizing: border-box;
   padding: 13px 16px;
   margin: 0;
-  border: 1.5px solid ${({ $error }) => $error ? '#EF4444' : '#D1D5DB'};
+  border: 1.5px solid ${({ $error }) => $error ? '#D1453B' : '#E1E8DD'};
   border-radius: 10px;
   font-size: 1rem;
   font-family: inherit;
   line-height: 1.5;
-  background: #F9FAFB;
-  color: #111827;
+  background: #EEF3EA;
+  color: #14251C;
   transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
   -webkit-appearance: none;
   appearance: none;
@@ -19,13 +19,13 @@ const InputField = styled.input`
 
   &:focus {
     outline: none;
-    border-color: #6c63ff;
-    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+    border-color: #0F9A53;
+    box-shadow: 0 0 0 3px rgba(15, 154, 83, 0.15);
     background: #fff;
   }
 
   &::placeholder {
-    color: #9CA3AF;
+    color: #566258;
   }
 
   /* Evitar zoom no iOS */

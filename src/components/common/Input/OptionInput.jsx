@@ -6,11 +6,11 @@ const OptionInputField = styled.input`
   width: 100%; // Full width input field
   padding: 1.2rem; // Padding inside the input field
   margin-bottom: 1.5rem; // Space below the input field
-  border: 2px solid #ddd; // Light gray border color
+  border: 2px solid #E1E8DD; // Light gray border color
   border-radius: 6px; // Rounded corners
   font-size: 1.2rem; // Font size inside the input
   &:focus {
-    border-color: #28a745; // Green border when focused
+    border-color: #14B67C; // Green border when focused
     outline: none; // Remove the default outline
     box-shadow: 0 0 10px rgba(40, 167, 69, 0.5); // Green shadow when focused
   }

@@ -14,7 +14,7 @@ const MegaTitle = styled.div`
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, #3498db, #2c3e50);
+  background: linear-gradient(135deg, #F5851F, #14251C);
   color: white;
   padding: 1.5rem;
   border-radius: 16px;

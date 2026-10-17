@@ -18,7 +18,7 @@ const Page = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f0f0ff 0%, #fff5fb 100%);
+  background: linear-gradient(135deg, var(--surface-2) 0%, var(--bg) 100%);
   padding: 24px 16px;
   box-sizing: border-box;
 `;
@@ -26,35 +26,36 @@ const Page = styled.div`
 const Card = styled.div`
   width: 100%;
   max-width: 420px;
-  background: #fff;
-  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
   padding: 40px 32px;
-  box-shadow: 0 12px 48px rgba(108, 99, 255, 0.12), 0 2px 8px rgba(0,0,0,0.06);
+  box-shadow: var(--shadow-lift);
   animation: ${fadeUp} 0.4s ease-out both;
 
   @media (max-width: 480px) {
     padding: 32px 24px;
-    border-radius: 16px;
+    border-radius: var(--r);
   }
 `;
 
 const IconWrap = styled.div`
   width: 72px;
   height: 72px;
-  background: linear-gradient(135deg, #6c63ff, #8a84ff);
+  background: linear-gradient(135deg, #0F9A53, #3DBE82);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 24px;
-  box-shadow: 0 6px 20px rgba(108, 99, 255, 0.3);
+  box-shadow: 0 6px 20px rgba(15, 154, 83, 0.3);
 `;
 
 const Heading = styled.h2`
   text-align: center;
-  color: #1a1a2e;
+  color: var(--ink);
   font-size: 1.65rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
   margin: 0 0 28px;
 `;
@@ -72,7 +73,7 @@ const Label = styled.label`
   gap: 6px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--muted);
 `;
 
 const ForgotLink = styled.div`
@@ -80,9 +81,9 @@ const ForgotLink = styled.div`
   margin: 4px 0 20px;
 
   a {
-    color: #6c63ff;
+    color: var(--brand-deep);
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
     &:hover { text-decoration: underline; }
   }
@@ -91,19 +92,20 @@ const ForgotLink = styled.div`
 const SubmitBtn = styled.button`
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #6c63ff 0%, #8a84ff 100%);
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
   color: #fff;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--r);
+  font-family: 'Archivo', sans-serif;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.3);
+  box-shadow: 0 4px 16px rgba(15, 154, 83, 0.3);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 
-  &:hover   { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(108, 99, 255, 0.4); }
+  &:hover   { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(15, 154, 83, 0.4); }
   &:active  { transform: translateY(0); }
   &:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 `;
@@ -111,10 +113,10 @@ const SubmitBtn = styled.button`
 const ErrorBox = styled.div`
   margin-top: 16px;
   padding: 12px 16px;
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-soft);
   border-radius: 10px;
-  color: #DC2626;
+  color: var(--danger);
   font-size: 0.88rem;
   text-align: center;
   line-height: 1.5;
@@ -124,13 +126,13 @@ const Footer = styled.div`
   text-align: center;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid #F3F4F6;
+  border-top: 1px solid var(--line);
   font-size: 0.9rem;
-  color: #6B7280;
+  color: var(--muted);
 
   a {
-    color: #6c63ff;
-    font-weight: 600;
+    color: var(--brand-deep);
+    font-weight: 700;
     text-decoration: none;
     &:hover { text-decoration: underline; }
   }

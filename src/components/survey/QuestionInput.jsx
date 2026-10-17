@@ -6,7 +6,7 @@ import { useTranslation } from '../../i18n/LanguageContext';
 const Container = styled.div`
   margin-bottom: 2rem;
   padding: 1.5rem;
-  background: #f8f9fa;
+  background: #EEF3EA;
   border-radius: 8px;
   position: relative;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -16,14 +16,14 @@ const QuestionTypeSelect = styled.select`
   width: 100%;
   padding: 1rem;
   margin-bottom: 1rem;
-  border: 2px solid #ddd;
+  border: 2px solid #E1E8DD;
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s;
   
   &:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: #F5851F;
   }
 `;
 
@@ -31,14 +31,14 @@ const QuestionTextInput = styled.input`
   width: 100%;
   padding: 1rem;
   margin-bottom: 1rem;
-  border: 2px solid #ddd;
+  border: 2px solid #E1E8DD;
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s;
   
   &:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: #F5851F;
   }
 `;
 
@@ -51,14 +51,14 @@ const OptionInputField = styled.input`
   width: 100%;
   padding: 1rem;
   padding-right: 2.5rem;
-  border: 2px solid #ddd;
+  border: 2px solid #E1E8DD;
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s;
   
   &:focus {
     outline: none;
-    border-color: #007bff;
+    border-color: #F5851F;
   }
 `;
 
@@ -67,7 +67,7 @@ const RemoveOptionButton = styled.button`
   right: 0.5rem;
   top: 50%;
   transform: translateY(-50%);
-  background: #dc3545;
+  background: #D1453B;
   color: white;
   border: none;
   border-radius: 50%;
@@ -80,7 +80,7 @@ const RemoveOptionButton = styled.button`
   transition: background-color 0.3s;
   
   &:hover {
-    background: #c82333;
+    background: #A8372F;
   }
 `;
 
@@ -102,18 +102,18 @@ const ActionButton = styled(motion.button)`
 `;
 
 const AddOptionButton = styled(ActionButton)`
-  background-color: #007bff;
+  background-color: #F5851F;
   
   &:hover {
-    background-color: #0069d9;
+    background-color: #D96F0C;
   }
 `;
 
 const RemoveOptionButtonLarge = styled(ActionButton)`
-  background-color: #dc3545;
+  background-color: #D1453B;
   
   &:hover {
-    background-color: #c82333;
+    background-color: #A8372F;
   }
 `;
 

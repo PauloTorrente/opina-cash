@@ -11,7 +11,7 @@ const FormContainer = styled.div`
   max-width: 100%;
   margin: 0;
   padding: 1.5rem;
-  background-color: #fff5f8;
+  background-color: #EEF3EA;
   min-height: 100vh;
   box-sizing: border-box;
   display: flex;
@@ -21,7 +21,7 @@ const FormContainer = styled.div`
 
 const FormTitle = styled.h2`
   text-align: center;
-  color: #6c63ff;
+  color: #0F9A53;
   margin-bottom: 1.5rem;
   font-size: 1.8rem;
 `;
@@ -33,13 +33,13 @@ const Form = styled.form`
 `;
 
 const SuccessMessage = styled.p`
-  color: #4CAF50;
+  color: #14B67C;
   text-align: center;
   margin-top: 1rem;
 `;
 
 const ErrorMessage = styled.p`
-  color: #ff4d4d;
+  color: #D1453B;
   text-align: center;
   margin-top: 1rem;
 `;

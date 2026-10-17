@@ -14,7 +14,7 @@ const UserCardContainer = styled.div`
   padding: 1.2rem;
   margin-bottom: 1rem;
   transition: all 0.3s ease;
-  border-left: 4px solid ${props => props.isAdmin ? '#e74c3c' : props.isConfirmed ? '#2ecc71' : '#f39c12'};
+  border-left: 4px solid ${props => props.isAdmin ? '#D1453B' : props.isConfirmed ? '#14B67C' : '#B8860B'};
 
   &:hover {
     transform: translateY(-3px);
@@ -32,7 +32,7 @@ const CardRow = styled.div`
 
 const CardLabel = styled.span`
   font-weight: bold;
-  color: #7f8c8d;
+  color: #566258;
   min-width: 120px;
   display: flex;
   align-items: center;
@@ -40,7 +40,7 @@ const CardLabel = styled.span`
 `;
 
 const CardValue = styled.span`
-  color: #2c3e50;
+  color: #14251C;
   flex: 1;
 `;
 
@@ -55,22 +55,22 @@ const Badge = styled.span`
 `;
 
 const SuccessBadge = styled(Badge)`
-  background-color: #2ecc71;
+  background-color: #14B67C;
   color: white;
 `;
 
 const DangerBadge = styled(Badge)`
-  background-color: #e74c3c;
+  background-color: #D1453B;
   color: white;
 `;
 
 const WarningBadge = styled(Badge)`
-  background-color: #f39c12;
+  background-color: #B8860B;
   color: white;
 `;
 
 const InfoBadge = styled(Badge)`
-  background-color: #3498db;
+  background-color: #F5851F;
   color: white;
 `;
 
@@ -174,7 +174,7 @@ function UserCard({ user }) {
       <CardRow>
         <CardLabel><FaWallet /> {t('userCard.balance')}</CardLabel>
         <CardValue>
-          <SuccessBadge>€{user.walletBalance?.toFixed(2) || '0.00'}</SuccessBadge>
+          <SuccessBadge>Bs. {user.walletBalance?.toFixed(2) || '0.00'}</SuccessBadge>
         </CardValue>
       </CardRow>
 
@@ -188,7 +188,7 @@ function UserCard({ user }) {
           alignItems: 'center',
           gap: '0.3rem',
           padding: '0.5rem 1rem',
-          background: '#3498db',
+          background: '#F5851F',
           color: 'white',
           border: 'none',
           borderRadius: '6px',

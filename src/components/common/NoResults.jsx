@@ -13,14 +13,14 @@ const NoResultsContainer = styled.div`
 `;
 
 const Message = styled.p`
-  color: #666;
+  color: #566258;
   margin-bottom: 1rem;
 `;
 
 const ClearButton = styled.button`
   margin-top: 1rem;
   padding: 0.5rem 1rem;
-  background: #3498db;
+  background: #F5851F;
   color: white;
   border: none;
   border-radius: 6px;
@@ -31,7 +31,7 @@ const ClearButton = styled.button`
   gap: 0.5rem;
 
   &:hover {
-    background: #2980b9;
+    background: #D96F0C;
   }
 `;
 

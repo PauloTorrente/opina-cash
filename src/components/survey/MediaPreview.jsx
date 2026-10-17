@@ -23,7 +23,7 @@ const VideoContainer = styled.div`
   padding-bottom: 56.25%;
   overflow: hidden;
   border-radius: 8px;
-  background: #000;
+  background: #14251C;
   
   iframe {
     position: absolute;

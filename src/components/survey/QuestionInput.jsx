@@ -6,39 +6,47 @@ import { useTranslation } from '../../i18n/LanguageContext';
 const Container = styled.div`
   margin-bottom: 2rem;
   padding: 1.5rem;
-  background: #EEF3EA;
-  border-radius: 8px;
+  background: var(--surface-2);
+  border-radius: var(--r);
   position: relative;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow);
 `;
 
 const QuestionTypeSelect = styled.select`
   width: 100%;
   padding: 1rem;
   margin-bottom: 1rem;
-  border: 2px solid #E1E8DD;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s;
-  
+
   &:focus {
     outline: none;
-    border-color: #F5851F;
+    border-color: var(--accent);
   }
+
+  option { background: var(--surface); color: var(--ink); }
 `;
 
 const QuestionTextInput = styled.input`
   width: 100%;
   padding: 1rem;
   margin-bottom: 1rem;
-  border: 2px solid #E1E8DD;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s;
-  
+
+  &::placeholder { color: var(--muted); }
+
   &:focus {
     outline: none;
-    border-color: #F5851F;
+    border-color: var(--accent);
   }
 `;
 
@@ -51,14 +59,18 @@ const OptionInputField = styled.input`
   width: 100%;
   padding: 1rem;
   padding-right: 2.5rem;
-  border: 2px solid #E1E8DD;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s;
-  
+
+  &::placeholder { color: var(--muted); }
+
   &:focus {
     outline: none;
-    border-color: #F5851F;
+    border-color: var(--accent);
   }
 `;
 
@@ -67,7 +79,7 @@ const RemoveOptionButton = styled.button`
   right: 0.5rem;
   top: 50%;
   transform: translateY(-50%);
-  background: #D1453B;
+  background: var(--danger);
   color: white;
   border: none;
   border-radius: 50%;
@@ -78,7 +90,7 @@ const RemoveOptionButton = styled.button`
   align-items: center;
   justify-content: center;
   transition: background-color 0.3s;
-  
+
   &:hover {
     background: #A8372F;
   }
@@ -95,6 +107,8 @@ const ActionButton = styled(motion.button)`
   border: none;
   color: #fff;
   font-size: 1rem;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
   border-radius: 6px;
   cursor: pointer;
   flex: 1;
@@ -102,16 +116,16 @@ const ActionButton = styled(motion.button)`
 `;
 
 const AddOptionButton = styled(ActionButton)`
-  background-color: #F5851F;
-  
+  background-color: var(--accent);
+
   &:hover {
-    background-color: #D96F0C;
+    background-color: var(--accent-deep);
   }
 `;
 
 const RemoveOptionButtonLarge = styled(ActionButton)`
-  background-color: #D1453B;
-  
+  background-color: var(--danger);
+
   &:hover {
     background-color: #A8372F;
   }

@@ -21,9 +21,14 @@ export const Input = styled.input`
   width: 100%;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
+  background-color: #fff;
+  color: #14251C;
   border: 2px solid #E1E8DD;
   border-radius: 6px;
   font-size: 1.2rem;
+
+  &::placeholder { color: #566258; }
+
   &:focus {
     border-color: #14B67C;
     outline: none;

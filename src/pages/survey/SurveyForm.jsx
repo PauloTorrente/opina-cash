@@ -139,7 +139,10 @@ const SurveyForm = ({ survey, accessToken, onModalClose, onResponseSuccess, onRe
             <LimitWarning role="alert">⚠️ {submitError}</LimitWarning>
           )}
 
-          <SubmitButton type="submit" disabled={!formComplete || isSubmitting}>
+          {/* Ya no se deshabilita por !formComplete — el click dispara
+              handleSubmit, que ahora lleva la vista a lo que falta en vez
+              de dejar el botón inerte sin ninguna pista. */}
+          <SubmitButton type="submit" disabled={isSubmitting}>
             {isSubmitting
               ? <><SpinnerIcon /> {t('surveyForm.submitting')}</>
               : <>{formComplete ? '✅' : '⏳'} {getButtonLabel()}</>

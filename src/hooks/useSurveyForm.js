@@ -265,9 +265,31 @@ export const useSurveyForm = ({ survey, accessToken, onResponseSuccess, onRespon
     }).length;
   }, [responses, visibleQuestions]);
 
+  // Ticket (opina-cash): el botón de enviar se quedaba deshabilitado sin
+  // ninguna pista de qué faltaba — en una encuesta larga, el respondente
+  // no tenía forma de saber cuál pregunta (de muchas) seguía incompleta.
+  // Ahora el botón de SurveyForm.jsx ya no se deshabilita por esto: este
+  // handler, al intentar enviar incompleto, lleva la vista a la primera
+  // pregunta sin responder (o a los términos, si es lo único que falta).
+  const scrollToFirstIncomplete = () => {
+    const firstInvalid = visibleQuestions.find(
+      (q, i) => !isQuestionValid(q, responses[q.questionId], i, visibleQuestions, responses)
+    );
+    const target = firstInvalid
+      ? document.querySelector(`[data-question-id="${firstInvalid.questionId}"]`)
+      : (!termsAccepted ? document.getElementById('survey-terms') : null);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (typeof target.focus === 'function') target.focus({ preventScroll: true });
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!allResponsesValid || !termsAccepted) return;
+    if (!allResponsesValid || !termsAccepted) {
+      scrollToFirstIncomplete();
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError(null);
     try {

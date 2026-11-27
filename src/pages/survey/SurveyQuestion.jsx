@@ -283,6 +283,12 @@ const SurveyQuestion = ({
   // opcional. Mismo criterio que ya usa isResponseValid en el handlers hook.
   const isRequired = question.required === true || question.required === 'yes';
 
+  // type: 'info' es una pantalla de solo lectura (transición/anuncio entre
+  // bloques) — ni pregunta de verdad ni respuesta que guardar, así que no
+  // lleva badge de tipo, badge de obligatorio, ni el textarea: nada que
+  // invite a escribir cuando no hay nada que contestar todavía.
+  const isInfoScreen = question.type === 'info';
+
   // Badge de tipo
   const typeBadge = (() => {
     if (question.type === 'text') return { icon: <FaKeyboard size={12} />, label: t('surveyQuestion.typeOpenAnswer'), color: '#F5851F' };
@@ -293,10 +299,12 @@ const SurveyQuestion = ({
 
   return (
     <QuestionContainer data-question-id={question.questionId}>
-      <QuestionHeaderRow>
-        <TypeBadge $color={typeBadge.color}>{typeBadge.icon} {typeBadge.label}</TypeBadge>
-        {isRequired && <RequiredBadge>{t('surveyQuestion.required')}</RequiredBadge>}
-      </QuestionHeaderRow>
+      {!isInfoScreen && (
+        <QuestionHeaderRow>
+          <TypeBadge $color={typeBadge.color}>{typeBadge.icon} {typeBadge.label}</TypeBadge>
+          {isRequired && <RequiredBadge>{t('surveyQuestion.required')}</RequiredBadge>}
+        </QuestionHeaderRow>
+      )}
 
       <QuestionText>
         {question.question}

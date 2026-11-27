@@ -460,14 +460,24 @@ const ptBR = {
     subtitle: 'Administre facilmente todos os usuários cadastrados',
   },
   successModal: {
-    title: 'Confirme seu e-mail',
-    subtitle: 'Enviamos um link de confirmação para o seu e-mail',
-    step1: 'Procure na sua caixa de entrada ou spam',
-    step2: 'Clique no link de confirmação',
-    step3: 'Sua conta será ativada automaticamente',
+    // Envio do email de confirmação desativado temporariamente (ver
+    // auth.registration.service.js no backend — o Gmail recusa a conexão
+    // SMTP vinda de servidores na nuvem). Enquanto isso a conta já é
+    // confirmada sozinha ao se registrar, então isso aqui não se aplica.
+    // title: 'Confirme seu e-mail',
+    // subtitle: 'Enviamos um link de confirmação para o seu e-mail',
+    // step1: 'Procure na sua caixa de entrada ou spam',
+    // step2: 'Clique no link de confirmação',
+    // step3: 'Sua conta será ativada automaticamente',
+    // resendHint: 'Não recebeu o e-mail? Verifique sua pasta de spam ou solicite outro.',
+    title: 'Sua conta já está pronta!',
+    subtitle: 'Não precisa confirmar nada por e-mail — já pode entrar na sua conta.',
+    step1: 'Sua conta foi criada e ativada na hora',
+    step2: 'Não chega nenhum e-mail pra você checar',
+    step3: 'Entre com o e-mail e a senha que você acabou de criar',
     countdown: 'O botão vai aparecer em {{seconds}}s',
     continueButton: 'Continuar',
-    resendHint: 'Não recebeu o e-mail? Verifique sua pasta de spam ou solicite outro.',
+    resendHint: '',
   },
   userCard: {
     notAvailable: 'Não disponível',

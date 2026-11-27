@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiMail, FiCheckCircle, FiClock, FiArrowRight } from 'react-icons/fi';
+import { FiCheckCircle, FiClock, FiArrowRight } from 'react-icons/fi';
 import {
   ModalOverlay,
   ModalContent,
@@ -48,7 +48,9 @@ const SuccessModal = ({ onClose }) => {
           animate={{ scale: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <FiMail size={40} />
+          {/* Ícono de correo (FiMail) comentado junto con el flujo de
+              confirmación por email — ver nota en es.js/pt-BR.js. */}
+          <FiCheckCircle size={40} />
         </IconWrapper>
 
         <ModalTitle>{t('successModal.title')}</ModalTitle>
@@ -97,6 +99,9 @@ const SuccessModal = ({ onClose }) => {
           </ModalButton>
         )}
 
+        {/* Dica de reenviar o email comentada junto com o fluxo de
+            confirmação — ver nota em es.js/pt-BR.js (successModal.resendHint
+            ficou vazio de propósito enquanto isso estiver desativado).
         <motion.p
           style={{
             marginTop: '1.5rem',
@@ -110,6 +115,7 @@ const SuccessModal = ({ onClose }) => {
         >
           {t('successModal.resendHint')}
         </motion.p>
+        */}
       </ModalContent>
     </ModalOverlay>
   );

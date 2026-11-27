@@ -461,14 +461,24 @@ const es = {
     subtitle: 'Administra fácilmente todos los usuarios registrados',
   },
   successModal: {
-    title: 'Confirma tu correo electrónico',
-    subtitle: 'Hemos enviado un enlace de confirmación a tu email',
-    step1: 'Busca en tu bandeja de entrada o spam',
-    step2: 'Haz clic en el enlace de confirmación',
-    step3: 'Tu cuenta se activará automáticamente',
+    // Envío de email de confirmación deshabilitado temporalmente (ver
+    // auth.registration.service.js en el backend — Gmail rechaza la
+    // conexión SMTP desde servidores en la nube). Mientras tanto la cuenta
+    // se confirma sola al registrarse, así que esto ya no aplica.
+    // title: 'Confirma tu correo electrónico',
+    // subtitle: 'Hemos enviado un enlace de confirmación a tu email',
+    // step1: 'Busca en tu bandeja de entrada o spam',
+    // step2: 'Haz clic en el enlace de confirmación',
+    // step3: 'Tu cuenta se activará automáticamente',
+    // resendHint: '¿No recibiste el email? Revisa tu carpeta de spam o solicita otro.',
+    title: '¡Tu cuenta ya está lista!',
+    subtitle: 'No necesitas confirmar nada por correo — ya puedes iniciar sesión.',
+    step1: 'Tu cuenta fue creada y activada al instante',
+    step2: 'No llega ningún email que revisar',
+    step3: 'Inicia sesión con el correo y la contraseña que acabas de crear',
     countdown: 'El botón aparecerá en {{seconds}}s',
     continueButton: 'Continuar',
-    resendHint: '¿No recibiste el email? Revisa tu carpeta de spam o solicita otro.',
+    resendHint: '',
   },
   userCard: {
     notAvailable: 'No disponible',

@@ -74,7 +74,7 @@ const Register = () => {
       return;
     }
 
-    await handleRegisterSubmit(formData, setErrors, setShowSuccessModal, t);
+    await handleRegisterSubmit(formData, setErrors, setShowSuccessModal, t, acceptedTerms);
     setIsLoading(false);
   };
 

@@ -275,6 +275,14 @@ const SurveyQuestion = ({
     handleOptionChange(option);
   };
 
+  // question.required viene del backend como boolean o como string "yes"/"no"
+  // — cualquier string no vacío (incluido "no") es truthy en JS, así que un
+  // chequeo directo de `question.required` trataba "no" como obligatorio:
+  // mostraba el badge "Obligatorio" Y marcaba el <textarea> como required en
+  // el DOM, bloqueando el envío del formulario aunque la pregunta debía ser
+  // opcional. Mismo criterio que ya usa isResponseValid en el handlers hook.
+  const isRequired = question.required === true || question.required === 'yes';
+
   // Badge de tipo
   const typeBadge = (() => {
     if (question.type === 'text') return { icon: <FaKeyboard size={12} />, label: t('surveyQuestion.typeOpenAnswer'), color: '#F5851F' };
@@ -287,7 +295,7 @@ const SurveyQuestion = ({
     <QuestionContainer data-question-id={question.questionId}>
       <QuestionHeaderRow>
         <TypeBadge $color={typeBadge.color}>{typeBadge.icon} {typeBadge.label}</TypeBadge>
-        {question.required && <RequiredBadge>{t('surveyQuestion.required')}</RequiredBadge>}
+        {isRequired && <RequiredBadge>{t('surveyQuestion.required')}</RequiredBadge>}
       </QuestionHeaderRow>
 
       <QuestionText>
@@ -327,7 +335,7 @@ const SurveyQuestion = ({
               placeholder={t('surveyQuestion.textPlaceholder')}
               value={response || ''}
               onChange={handleTextChange}
-              required={question.required}
+              required={isRequired}
               $invalid={hasContent && !isValid ? true : undefined}
             />
             <CharacterCounter current={(response || '').length} max={cfg.max} min={cfg.min} />

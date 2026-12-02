@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import AuthContext from '../../context/AuthContext';
 import {
   Container, SurveyHeader, Title, SurveyDescription,
   ProgressBar, ProgressLabel, ProgressTrack, ProgressFill,
@@ -61,6 +62,7 @@ const SuccessModal = ({ onClose }) => {
 
 // ─── Componente principal ─────────────────────────────────────────────────────
 const SurveyForm = ({ survey, accessToken, onModalClose, onResponseSuccess, onResponseError }) => {
+  const { user } = useContext(AuthContext);
   const { t } = useTranslation();
   const {
     responses,
@@ -78,7 +80,7 @@ const SurveyForm = ({ survey, accessToken, onModalClose, onResponseSuccess, onRe
     handleTermsChange,
     handleSubmit,
     closeModal,
-  } = useSurveyForm({ survey, accessToken, onResponseSuccess, onResponseError });
+  } = useSurveyForm({ survey, accessToken, userId: user?.id, onResponseSuccess, onResponseError });
 
   const progressPct = totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
 
@@ -96,6 +98,11 @@ const SurveyForm = ({ survey, accessToken, onModalClose, onResponseSuccess, onRe
         <SurveyHeader>
           <Title>{survey.title}</Title>
           {survey.description && <SurveyDescription>{survey.description}</SurveyDescription>}
+          {survey.surveyType === 'surgical_profiling' && (
+            <SurveyDescription style={{ fontWeight: 600, opacity: 0.9 }}>
+              {t('surveyForm.optionalNotice')}
+            </SurveyDescription>
+          )}
           <ProgressBar>
             <ProgressLabel>
               <span>{t('surveyForm.progress')}</span>

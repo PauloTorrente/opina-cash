@@ -1,6 +1,5 @@
 import React from 'react';
-import PhoneInput from 'react-phone-number-input';
-import 'react-phone-number-input/style.css';
+import SafePhoneInput from '../SafePhoneInput';
 import styled from 'styled-components';
 
 const StyledPhoneInputWrapper = styled.div`
@@ -55,12 +54,8 @@ const StyledPhoneInputWrapper = styled.div`
 export default function PhoneInputField({ value, onChange }) {
   return (
     <StyledPhoneInputWrapper>
-      <PhoneInput
-        id="phone"
-        international
-        value={value || ''}
-        onChange={(val) => onChange(val || '')}
-      />
+      {/* Same safe field as the profile page (separator-proof, default country). */}
+      <SafePhoneInput id="phone" value={value || ''} onChange={(val) => onChange(val || '')} />
     </StyledPhoneInputWrapper>
   );
 }

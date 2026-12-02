@@ -1,6 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import InputField from '../common/Input/InputField';
+
+// Visible label + per-field error (found in an end-to-end run: with only
+// placeholders, once filled you can't tell "password" from "confirm", and
+// errors only turned the border red with no explanation).
+const FieldWrap = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+`;
+const FieldLabel = styled.label`
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #566258;
+`;
+const FieldErrorText = styled.span`
+  font-size: 0.82rem;
+  color: #D1453B;
+`;
 import Button from '../common/Button/Button';
 import LoadingSpinner from '../common/Loader/LoadingSpinner';
 import ErrorDisplay from '../common/ErrorDisplay';
@@ -231,69 +252,99 @@ const RegisterForm = ({ onSubmit, isLoading, errors, formData, handleChange, han
         <form onSubmit={onSubmit} style={{ width: '100%' }}>
           <InputsGrid isDesktop={isDesktop}>
             {/* Input fields for first name */}
-            <InputField
-              type="text"
-              name="firstName"
-              placeholder={t('register.firstNamePlaceholder')}
-              value={formData.firstName}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              $error={fieldErrors.firstName}
-              style={getInputStyle(isDesktop)}
-            />
+            <FieldWrap>
+              <FieldLabel htmlFor="reg-firstName">{t('register.firstNameLabel')}</FieldLabel>
+              <InputField
+                  id="reg-firstName"
+                  aria-invalid={Boolean(fieldErrors.firstName)}
+                type="text"
+                name="firstName"
+                placeholder={t('register.firstNamePlaceholder')}
+                value={formData.firstName}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                $error={fieldErrors.firstName}
+                style={getInputStyle(isDesktop)}
+              />
+              {fieldErrors.firstName && <FieldErrorText role="alert">{fieldErrors.firstName}</FieldErrorText>}
+            </FieldWrap>
             
             {/* Input fields for last name */}
-            <InputField
-              type="text"
-              name="lastName"
-              placeholder={t('register.lastNamePlaceholder')}
-              value={formData.lastName}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              $error={fieldErrors.lastName}
-              style={getInputStyle(isDesktop)}
-            />
+            <FieldWrap>
+              <FieldLabel htmlFor="reg-lastName">{t('register.lastNameLabel')}</FieldLabel>
+              <InputField
+                  id="reg-lastName"
+                  aria-invalid={Boolean(fieldErrors.lastName)}
+                type="text"
+                name="lastName"
+                placeholder={t('register.lastNamePlaceholder')}
+                value={formData.lastName}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                $error={fieldErrors.lastName}
+                style={getInputStyle(isDesktop)}
+              />
+              {fieldErrors.lastName && <FieldErrorText role="alert">{fieldErrors.lastName}</FieldErrorText>}
+            </FieldWrap>
             
             {/* Input fields for email */}
             <FullWidthField isDesktop={isDesktop}>
-              <InputField
-                type="email"
-                name="email"
-                placeholder={t('register.emailPlaceholder')}
-                value={formData.email}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                $error={fieldErrors.email}
-                style={getInputStyle(isDesktop)}
-              />
+              <FieldWrap>
+                <FieldLabel htmlFor="reg-email">{t('register.emailLabel')}</FieldLabel>
+                <InputField
+                    id="reg-email"
+                    aria-invalid={Boolean(fieldErrors.email)}
+                  type="email"
+                  name="email"
+                  placeholder={t('register.emailPlaceholder')}
+                  value={formData.email}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  $error={fieldErrors.email}
+                  style={getInputStyle(isDesktop)}
+                />
+                {fieldErrors.email && <FieldErrorText role="alert">{fieldErrors.email}</FieldErrorText>}
+              </FieldWrap>
             </FullWidthField>
             
             {/* Input fields for password */}
             <FullWidthField isDesktop={isDesktop}>
-              <InputField
-                type="password"
-                name="password"
-                placeholder={t('register.passwordPlaceholder')}
-                value={formData.password}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                $error={fieldErrors.password}
-                style={getInputStyle(isDesktop)}
-              />
+              <FieldWrap>
+                <FieldLabel htmlFor="reg-password">{t('register.passwordLabel')}</FieldLabel>
+                <InputField
+                    id="reg-password"
+                    aria-invalid={Boolean(fieldErrors.password)}
+                  type="password"
+                  name="password"
+                  placeholder={t('register.passwordPlaceholder')}
+                  value={formData.password}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  $error={fieldErrors.password}
+                  style={getInputStyle(isDesktop)}
+                />
+                {fieldErrors.password && <FieldErrorText role="alert">{fieldErrors.password}</FieldErrorText>}
+              </FieldWrap>
             </FullWidthField>
             
             {/* Input fields for confirm password */}
             <FullWidthField isDesktop={isDesktop}>
-              <InputField
-                type="password"
-                name="confirmPassword"
-                placeholder={t('register.confirmPasswordPlaceholder')}
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                $error={fieldErrors.confirmPassword}
-                style={getInputStyle(isDesktop)}
-              />
+              <FieldWrap>
+                <FieldLabel htmlFor="reg-confirmPassword">{t('register.confirmPasswordLabel')}</FieldLabel>
+                <InputField
+                    id="reg-confirmPassword"
+                    aria-invalid={Boolean(fieldErrors.confirmPassword)}
+                  type="password"
+                  name="confirmPassword"
+                  placeholder={t('register.confirmPasswordPlaceholder')}
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  $error={fieldErrors.confirmPassword}
+                  style={getInputStyle(isDesktop)}
+                />
+                {fieldErrors.confirmPassword && <FieldErrorText role="alert">{fieldErrors.confirmPassword}</FieldErrorText>}
+              </FieldWrap>
             </FullWidthField>
           </InputsGrid>
           

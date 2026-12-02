@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { getCsrfToken, setCsrfToken } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 
@@ -42,6 +42,50 @@ const buildInitialResponses = (questions) => {
     }
   });
   return init;
+};
+
+// ─── Rascunho local (à prova de perda) ─────────────────────────────────────────
+// As respostas são salvas no aparelho enquanto a pessoa responde. Se a
+// página recarregar, o navegador fechar, a tela quebrar ou o envio falhar
+// (servidor dormindo, sem internet), nada se perde: ao reabrir a enquete as
+// respostas voltam. O rascunho é apagado assim que o envio dá certo.
+// Só restaura chaves que existem na enquete atual e com o MESMO formato
+// (array / objeto / texto) — uma enquete editada nunca recebe lixo antigo.
+const DRAFT_PREFIX = 'oc_survey_draft:';
+const DRAFT_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+
+const shapeOf = (v) => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
+
+export const loadDraft = (key, initial) => {
+  if (!key) return initial;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return initial;
+    const { savedAt, responses } = JSON.parse(raw);
+    if (!responses || Date.now() - (savedAt || 0) > DRAFT_TTL_MS) return initial;
+    const merged = { ...initial };
+    for (const id of Object.keys(initial)) {
+      if (!(id in responses)) continue;
+      const a = shapeOf(initial[id]);
+      const b = shapeOf(responses[id]);
+      // single-choice-with-other starts as { selectedOption: null } — object either way
+      if (a === b || (a === 'object' && b === 'object')) merged[id] = responses[id];
+      else if (a === 'string' && (b === 'number')) merged[id] = String(responses[id]);
+    }
+    return merged;
+  } catch {
+    return initial;
+  }
+};
+
+export const saveDraft = (key, responses) => {
+  if (!key) return;
+  try { window.localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), responses })); } catch { /* storage full/disabled */ }
+};
+
+export const clearDraft = (key) => {
+  if (!key) return;
+  try { window.localStorage.removeItem(key); } catch { /* ignore */ }
 };
 
 // ─── Limites de texto ─────────────────────────────────────────────────────────
@@ -195,19 +239,28 @@ const submitSurveyResponse = async (accessToken, responseData, alreadyRetried = 
 };
 
 // ─── Hook principal ───────────────────────────────────────────────────────────
-export const useSurveyForm = ({ survey, accessToken, onResponseSuccess, onResponseError }) => {
+export const useSurveyForm = ({ survey, accessToken, userId, onResponseSuccess, onResponseError }) => {
   const normalizedQuestions = useMemo(() => {
     if (!survey?.questions) return [];
     return normalizeQuestions(parseQuestions(survey.questions));
   }, [survey]);
 
-  const [responses,        setResponses]        = useState(() => buildInitialResponses(normalizedQuestions));
+  const draftKey = accessToken ? `${DRAFT_PREFIX}${userId ?? 'anon'}:${accessToken}` : null;
+  const [responses,        setResponses]        = useState(() => loadDraft(draftKey, buildInitialResponses(normalizedQuestions)));
+  // Synchronous guard: React state updates are async, so two taps in the
+  // same frame could both see isSubmitting=false. The ref can't be raced.
+  const submittingRef = useRef(false);
+
+  useEffect(() => { saveDraft(draftKey, responses); }, [draftKey, responses]);
   const [showSuccessModal, setShowSuccessModal]  = useState(false);
   const [termsAccepted,    setTermsAccepted]    = useState(false);
   const [isSubmitting,     setIsSubmitting]     = useState(false);
   const [submitError,      setSubmitError]      = useState(null);
-  // PROBLEMA 1 & 3: índice onde "Nunca" foi selecionado (-1 = sem bloqueio)
-  const [neverBlockedAt,   setNeverBlockedAt]   = useState(-1);
+  // PROBLEMA 1 & 3: índice onde "Nunca" foi selecionado (-1 = sem bloqueio).
+  // Recalculado a partir do rascunho restaurado, para não reexibir perguntas
+  // que o "Nunca" já tinha ocultado.
+  const [neverBlockedAt,   setNeverBlockedAt]   = useState(() =>
+    normalizedQuestions.findIndex((q) => isNeverSelected(q, responses[q.questionId])));
 
   // Perguntas visíveis: até o ponto do bloqueio por Nunca (inclusive)
   const visibleQuestions = useMemo(() => {
@@ -286,10 +339,12 @@ export const useSurveyForm = ({ survey, accessToken, onResponseSuccess, onRespon
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return; // double tap
     if (!allResponsesValid || !termsAccepted) {
       scrollToFirstIncomplete();
       return;
     }
+    submittingRef.current = true;
     setIsSubmitting(true);
     setSubmitError(null);
     try {
@@ -312,20 +367,31 @@ export const useSurveyForm = ({ survey, accessToken, onResponseSuccess, onRespon
       if (!res.ok) {
         const txt = await res.text();
         let msg = txt;
-        try { msg = JSON.parse(txt)?.message ?? txt; } catch {}
+        try { msg = JSON.parse(txt)?.message ?? txt; } catch { /* non-JSON body: keep raw text */ }
         const error = new Error(msg || 'Error al enviar respuestas');
         error.status = res.status;
+        try { error.code = JSON.parse(txt)?.code; } catch { /* no code */ }
         throw error;
       }
+      clearDraft(draftKey);
+      // Pass what the server reported (reward, paymentPending) on, so the
+      // thank-you page can say exactly how much was earned.
+      let result = {};
+      try { result = await res.json(); } catch { /* body optional */ }
       setShowSuccessModal(true);
-      if (onResponseSuccess) onResponseSuccess();
+      if (onResponseSuccess) onResponseSuccess(result);
     } catch (err) {
       console.error(err);
       if (onResponseError) onResponseError(err);
       const msg = err.message || '';
-      if (msg.includes('already responded')) {
+      const code = err.code;
+      if (code === 'ALREADY_RESPONDED' || msg.includes('already responded')) {
+        clearDraft(draftKey);
         setSubmitError('¡Ya respondiste esta encuesta. Gracias!');
-      } else if (msg.includes('response limit') || msg.includes('limit')) {
+      } else if (code === 'SURVEY_CLOSED' || code === 'SURVEY_EXPIRED' || err.status === 410) {
+        clearDraft(draftKey);
+        setSubmitError('Esta encuesta ya cerró y no acepta más respuestas.');
+      } else if (code === 'LIMIT_REACHED' || msg.includes('response limit') || msg.includes('limit')) {
         setSubmitError('Esta encuesta alcanzó el límite de respuestas.');
       } else if (err.status === 401 || err.status === 403) {
         // Session/CSRF still invalid even after the refresh-and-retry in
@@ -333,10 +399,16 @@ export const useSurveyForm = ({ survey, accessToken, onResponseSuccess, onRespon
         // (very old session, or a cookie-hostile browser/webview). Show
         // something actionable instead of the raw backend error text.
         setSubmitError('Tu sesión expiró. Por favor, vuelve a iniciar sesión e intenta enviar tus respuestas de nuevo.');
+      } else if (!err.status || err.status >= 500 || err instanceof TypeError) {
+        // Network drop, server waking up, timeout: answers are kept on this
+        // device (draft), so retrying is safe — the backend never saves or
+        // pays twice.
+        setSubmitError('No pudimos conectar con el servidor. Tus respuestas quedaron guardadas en este dispositivo: intenta enviar de nuevo en unos segundos.');
       } else {
         setSubmitError(msg || 'No pudimos enviar tus respuestas. Intenta de nuevo.');
       }
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };

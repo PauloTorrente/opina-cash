@@ -5,7 +5,7 @@ import { FaCheck } from 'react-icons/fa';
 import Button from '../../components/common/Button/Button';
 import Footer from '../../components/layout/Footer';
 import AuthContext from '../../context/AuthContext';
-import InfoReminder from '../../components/common/InfoReminder';
+import InfoReminder, { isSurgicalReminderSnoozed } from '../../components/common/InfoReminder';
 import LoginSuccessModal from '../../components/Auth/LoginSuccessModal';
 import { useIncompleteProfile } from '../../hooks/useIncompleteProfile';
 import { useSurgicalProfilingStatus } from '../../hooks/useSurgicalProfilingStatus';
@@ -41,7 +41,12 @@ const Home = () => {
   const [userChoice, setUserChoice] = useState(null);
   const [showStartButton, setShowStartButton] = useState(true);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [hasShownSuccessModal, setHasShownSuccessModal] = useState(false);
+  // "Cuenta reconocida" was shown on EVERY visit to the home page (this
+  // state resets on each mount). Remember it per browser session instead.
+  const [hasShownSuccessModal, setHasShownSuccessModal] = useState(() => {
+    try { return window.sessionStorage.getItem('oc_login_modal_shown') === '1'; } catch { return false; }
+  });
+  const [surgicalSnoozed, setSurgicalSnoozed] = useState(() => isSurgicalReminderSnoozed());
 
   // Navigation and authentication hooks
   const navigate = useNavigate();
@@ -60,6 +65,7 @@ const Home = () => {
     if (user && !profileStatus.needsBasicInfo && !hasShownSuccessModal) {
       setShowSuccessModal(true);
       setHasShownSuccessModal(true);
+      try { window.sessionStorage.setItem('oc_login_modal_shown', '1'); } catch { /* ignore */ }
     }
   }, [user, profileStatus.needsBasicInfo, hasShownSuccessModal]);
 
@@ -92,8 +98,12 @@ const Home = () => {
       {user && profileStatus.needsFiltroPreliminar && !showSuccessModal && (
         <InfoReminder variant="filtroPreliminar" />
       )}
-      {readyForSurgicalProfiling && needsSurgicalProfiling && !showSuccessModal && (
-        <InfoReminder variant="surgicalProfiling" surveyAccessToken={surveyAccessToken} />
+      {readyForSurgicalProfiling && needsSurgicalProfiling && !showSuccessModal && !surgicalSnoozed && (
+        <InfoReminder
+          variant="surgicalProfiling"
+          surveyAccessToken={surveyAccessToken}
+          onDismiss={() => setSurgicalSnoozed(true)}
+        />
       )}
 
       {/* Animation wrapper for success modal - has priority over InfoReminder */}
@@ -118,7 +128,8 @@ const Home = () => {
 
         <SubTitle>{t('home.subtitle')}</SubTitle>
 
-        {showStartButton && (
+        {/* "Quiero registrarme" made no sense to someone already logged in. */}
+        {showStartButton && !user && (
           <HeroActions>
             <Button
               onClick={handleStartNow}

@@ -8,7 +8,8 @@
     "build": "vite build --outDir dist",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "deploy": "vite build && gh-pages -d dist",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:session": "esbuild tests/session.test.mjs --bundle --platform=node --format=esm --outfile=tests/.session.bundle.mjs --loader:.js=jsx --jsx=automatic --define:import.meta.env.VITE_API_BASE_URL='\"http://localhost:4600/api\"' --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" --log-level=warning && node tests/.session.bundle.mjs"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",

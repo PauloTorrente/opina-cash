@@ -2,8 +2,7 @@ import React, { useEffect, useState, useContext, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AuthContext from '../../context/AuthContext';
 import styled, { keyframes, css } from 'styled-components';
-import PhoneInput from 'react-phone-number-input';
-import 'react-phone-number-input/style.css';
+import SafePhoneInput, { isPhoneValid } from '../../components/common/SafePhoneInput';
 import { useTranslation } from '../../i18n/LanguageContext';
 import { hasCompletedFiltroPreliminar } from '../../utils/profileCompletion';
 import { useSurgicalProfilingStatus } from '../../hooks/useSurgicalProfilingStatus';
@@ -299,7 +298,8 @@ const PhoneWrap = styled.div`
   }
   .PhoneInputCountry { display: flex; align-items: center; }
   .PhoneInputCountryIcon { width: 20px; height: 14px; border-radius: 2px; }
-  .PhoneInputCountrySelectArrow { display: none; }
+  /* Arrow visible so people abroad notice they can change the country. */
+  .PhoneInputCountrySelectArrow { display: block; margin-left: 4px; opacity: 0.6; }
   .PhoneInputCountrySelect {
     position: absolute;
     inset: 0;
@@ -407,6 +407,17 @@ const ModalText = styled.p`
   color: ${C.muted};
   line-height: 1.6;
   margin: 0 0 28px;
+`;
+
+const ModalSecondaryBtn = styled.button`
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: transparent;
+  color: #566258;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
 `;
 
 const ModalBtn = styled.button`
@@ -521,6 +532,11 @@ const validate = (form, hasChildren, sections, childrenFields, t) => {
     const v = form[name];
     if (!v || (typeof v === 'string' && !v.trim())) errors[name] = t('profile.requiredField');
   });
+  // A number the person typed wrong would be saved and then WhatsApp
+  // surveys never reach them — block it with a clear message instead.
+  if (form.phone_number && !errors.phone_number && !isPhoneValid(form.phone_number)) {
+    errors.phone_number = t('profile.phoneInvalid');
+  }
   if (hasChildren) {
     childrenFields.forEach(({ name }) => {
       const v = form[name];
@@ -558,6 +574,9 @@ export default function Profile() {
   const [touched,     setTouched]     = useState({});
   const [saving,      setSaving]      = useState(false);
   const [showModal,   setShowModal]   = useState(false);
+  // Amount actually credited by this save (from the API) — shown in the modal
+  // so the person SEES they got paid, not just a number changing behind it.
+  const [rewardWon,   setRewardWon]   = useState(0);
   const [saveError,   setSaveError]   = useState('');
   const [hasChildren, setHasChildren] = useState(false);
   const [needsFiltroPreliminar, setNeedsFiltroPreliminar] = useState(false);
@@ -650,6 +669,7 @@ export default function Profile() {
       // si vuelve aquí después a editar algo, no lo hacemos repetir esa
       // sesión ya cobrada.
       setNeedsFiltroPreliminar(!hasCompletedFiltroPreliminar(res.data));
+      setRewardWon(Number(res.data?.basicProfileRewardJustPaid) || 0);
       setShowModal(true);
     } catch (e) {
       console.error('Error saving profile:', e);
@@ -693,9 +713,8 @@ export default function Profile() {
 
           {type === 'phone' ? (
             <PhoneWrap>
-              <PhoneInput
+              <SafePhoneInput
                 id={name}
-                international
                 value={value}
                 onChange={handlePhone}
                 onBlur={() => handleBlur(name)}
@@ -816,7 +835,7 @@ export default function Profile() {
           <Overlay>
             <ModalCard>
               <ModalEmoji>🎉</ModalEmoji>
-              <ModalTitle>{t('profile.modalTitle')}</ModalTitle>
+              <ModalTitle>{rewardWon > 0 ? t('profile.modalTitlePaid', { amount: rewardWon.toFixed(2) }) : t('profile.modalTitle')}</ModalTitle>
               <ModalText>{text}</ModalText>
               <ModalBtn onClick={() => {
                 setShowModal(false);
@@ -824,6 +843,11 @@ export default function Profile() {
               }}>
                 {buttonLabel}
               </ModalBtn>
+              {offersSurgical && (
+                <ModalSecondaryBtn onClick={() => { setShowModal(false); navigate('/'); }}>
+                  {t('filtroPreliminar.modalButtonLater')}
+                </ModalSecondaryBtn>
+              )}
             </ModalCard>
           </Overlay>
         );

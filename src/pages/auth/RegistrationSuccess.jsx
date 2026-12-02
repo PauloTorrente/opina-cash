@@ -97,13 +97,13 @@ const RegistrationSuccess = () => {
         const response = await fetch(`${API_BASE_URL}/users/confirm/${confirmationToken}`);
 
         if (response.ok) {
-          const data = await response.json();
           setSuccess(true);
-          setMessage(data.message || t('registrationSuccess.defaultSuccessMessage'));
+          setMessage(t('registrationSuccess.defaultSuccessMessage'));
         } else {
-          const errorData = await response.json();
+          const errorData = await response.json().catch(() => ({}));
           setSuccess(false);
-          setMessage(errorData.message || t('registrationSuccess.defaultErrorMessage'));
+          const known = errorData?.code && ['INVALID_TOKEN', 'TOKEN_EXPIRED'].includes(errorData.code);
+          setMessage(known ? t(`registrationErrors.${errorData.code}`) : t('registrationSuccess.defaultErrorMessage'));
           // El payload crudo del error se queda en consola — mostrarlo en
           // pantalla a un usuario final (antes via <ErrorDetails>) no pasa
           // ninguna confianza, es un detalle de debug, no un mensaje humano.

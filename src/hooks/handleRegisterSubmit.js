@@ -18,7 +18,7 @@ export const handleRegisterSubmit = async (formData, setErrors, setShowSuccessMo
     // backend's own consent check (auth.registration.service.js) rejected
     // every registration regardless of the checkbox, every time.
     const response = await axios.post(`${API_BASE_URL}/auth/register`, {
-      email: formData.email,
+      email: (formData.email || '').trim().toLowerCase(),
       password: formData.password,
       firstName: formData.firstName,
       lastName: formData.lastName,
@@ -26,21 +26,28 @@ export const handleRegisterSubmit = async (formData, setErrors, setShowSuccessMo
       consentAccepted: acceptedTerms === true,
       consentVersion: 'v1',
     });
-    setShowSuccessModal(true); // Show success modal on successful registration
+    // 'confirm' → modal tells the user to check their inbox; true → account
+    // is already active. Follows what the backend actually did.
+    setShowSuccessModal(response.data?.requiresConfirmation ? 'confirm' : true);
   } catch (error) {
     console.error('Error during registration:', error.response ? error.response.data : error); // Log error if any
     if (error.response) {
       const { status, data } = error.response;
 
       // Handle different error responses based on status and message
-      if (status === 409 && data.message === 'Email is already registered') {
-        setErrors([t('register.submitErrors.emailTaken')]); // Show error if email is already registered
-      } else if (status === 400 && data.message === 'Invalid email format') {
-        setErrors([t('register.submitErrors.invalidEmailFormat')]); // Show error for invalid email format
-      } else if (status === 400 && data.message === 'Password must be at least 8 characters') {
-        setErrors([t('register.submitErrors.passwordTooShort')]); // Show error for short password
+      // Match on the backend's stable `code` (the old message comparisons
+      // never matched the backend's actual wording).
+      const code = data?.code;
+      if (status === 409 || code === 'EMAIL_TAKEN') {
+        setErrors([t('register.submitErrors.emailTaken')]);
+      } else if (code === 'INVALID_EMAIL') {
+        setErrors([t('register.submitErrors.invalidEmailFormat')]);
+      } else if (code === 'WEAK_PASSWORD') {
+        setErrors([t('register.submitErrors.passwordTooShort')]);
+      } else if (status === 429) {
+        setErrors([t('register.submitErrors.tooMany')]);
       } else {
-        setErrors([data.message || t('register.submitErrors.genericServer')]); // Show generic error message
+        setErrors([t('register.submitErrors.genericServer')]);
       }
     } else if (error.request) {
       setErrors([t('register.submitErrors.noConnection')]); // Show error if no response from server

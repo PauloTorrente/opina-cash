@@ -1,8 +1,8 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { loginUser } from '../../services/api.js';
+import { loginUser, resendConfirmation } from '../../services/api.js';
 import InputField from '../../components/common/Input/InputField';
-import AuthContext, { setCsrfToken } from '../../context/AuthContext';
+import AuthContext from '../../context/AuthContext';
 import { useTranslation } from '../../i18n/LanguageContext';
 import styled, { keyframes } from 'styled-components';
 
@@ -148,6 +148,18 @@ const Login = () => {
   const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [error,       setError]       = useState('');
   const [loading,     setLoading]     = useState(false);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  const [resendState, setResendState] = useState('idle'); // idle | sending | sent | error
+
+  const handleResend = async () => {
+    setResendState('sending');
+    try {
+      await resendConfirmation(credentials.email);
+      setResendState('sent');
+    } catch {
+      setResendState('error');
+    }
+  };
 
   const from         = location.state?.from?.pathname || '/';
   const searchParams = location.state?.from?.search   || '';
@@ -158,6 +170,8 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setUnconfirmed(false);
+    setResendState('idle');
     setLoading(true);
     try {
       // The backend sets the auth cookies on this response and also
@@ -165,16 +179,32 @@ const Login = () => {
       // frontend can't read the cookie version — see AuthContext.jsx).
       // login() below just fetches the profile now that the session
       // cookie is set.
-      const { csrfToken } = await loginUser(credentials);
-      setCsrfToken(csrfToken);
+      // loginUser stores the session (cookies where allowed + Bearer token
+      // fallback for Safari) — see services/authSession.js.
+      await loginUser(credentials);
       await login();
       navigate(`${from}${searchParams}`, { replace: true });
     } catch (err) {
-      const msg = err.message || '';
-      if (msg.includes('incorrect') || msg.includes('incorrect')) {
-        setError(t('login.errors.incorrectCredentials'));
-      } else if (msg.includes('confirm')) {
+      // Decide by HTTP status / backend code — err.message from axios is
+      // just "Request failed with status code N" and never matched anything,
+      // which is why every failure used to show the generic message.
+      const status = err.status ?? err.response?.status ?? 0;
+      const code = err.response?.data?.code || err.code;
+      if (status === 401) {
+        // A 401 from login itself = wrong credentials. A 401 from /users/me
+        // right after a successful login = session not kept by the browser.
+        setError(err.response?.config?.url?.includes('/users/me')
+          ? t('login.errors.sessionBlocked')
+          : t('login.errors.incorrectCredentials'));
+      } else if (code === 'EMAIL_NOT_CONFIRMED' || status === 403) {
         setError(t('login.errors.unconfirmedEmail'));
+        setUnconfirmed(true);
+      } else if (status === 429) {
+        setError(t('login.errors.tooManyAttempts'));
+      } else if (status === 400) {
+        setError(t('login.errors.missingFields'));
+      } else if (status === 0) {
+        setError(t('login.errors.network'));
       } else {
         setError(t('login.errors.generic'));
       }
@@ -234,6 +264,19 @@ const Login = () => {
         </form>
 
         {error && <ErrorBox>{error}</ErrorBox>}
+        {unconfirmed && (
+          <ForgotLink style={{ textAlign: 'center', marginTop: 12 }}>
+            {resendState === 'sent' ? (
+              <span>{t('login.resend.sent')}</span>
+            ) : (
+              <a href="#" onClick={(e) => { e.preventDefault(); if (resendState !== 'sending') handleResend(); }}>
+                {resendState === 'sending' ? t('login.resend.sending')
+                  : resendState === 'error' ? t('login.resend.error')
+                  : t('login.resend.cta')}
+              </a>
+            )}
+          </ForgotLink>
+        )}
 
         <Footer>
           {t('login.noAccount')} <Link to="/register">{t('login.registerHere')}</Link>

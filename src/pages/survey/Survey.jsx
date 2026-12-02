@@ -17,6 +17,20 @@ import { API_BASE_URL } from '../../config/apiBaseUrl';
 // ─── Verificação se o usuário já respondeu ────────────────────────────────────
 const checkAlreadyResponded = async (accessToken) => {
   if (!accessToken) return false;
+  // Preferred: read-only status endpoint (never writes anything).
+  try {
+    const res = await fetch(`${API_BASE_URL}/surveys/respond/status?accessToken=${encodeURIComponent(accessToken)}`, { credentials: 'include' });
+    if (res.ok) {
+      const s = await res.json();
+      if (s.alreadyResponded) return 'already';
+      if (s.limitReached) return 'limit';
+      return false;
+    }
+    if (res.status !== 404) return false; // 401/5xx: don't block the form on a status check
+  } catch {
+    return false;
+  }
+  // Fallback for a backend without the status endpoint yet (404): legacy probe.
   try {
     // csrfToken cookie is cross-origin and unreadable here — see the note
     // in AuthContext.jsx. Use its in-memory copy instead.
@@ -63,6 +77,7 @@ const Survey = () => {
 
   const [hasResponded,         setHasResponded]         = useState(false);
   const [justSubmitted,        setJustSubmitted]        = useState(false);
+  const [submitResult,         setSubmitResult]         = useState({});
   const [responseLimitReached, setResponseLimitReached] = useState(false);
   const [isChecking,           setIsChecking]           = useState(true);
 
@@ -156,7 +171,7 @@ const Survey = () => {
   // (ya habías enviado en otra visita) — de lo contrario, la respuesta exitosa
   // de ahora mismo caería en la página equivocada ("ya participaste" en vez
   // de "gracias por participar").
-  if (justSubmitted)        return <SurveyThankYou />;
+  if (justSubmitted)        return <SurveyThankYou reward={submitResult?.reward} paymentPending={submitResult?.paymentPending} />;
   if (hasResponded)         return <SurveyAlreadyResponded />;
 
   const now            = new Date();
@@ -183,7 +198,8 @@ const Survey = () => {
       survey={survey}
       accessToken={accessToken}
       userId={user.userId}
-      onResponseSuccess={() => {
+      onResponseSuccess={(result) => {
+        setSubmitResult(result || {});
         setJustSubmitted(true);
         // The reward just landed in the wallet server-side — refresh so the
         // badge in the navbar shows the new balance without a page reload.

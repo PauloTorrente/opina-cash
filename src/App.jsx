@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import Home from './pages/home/Home';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
@@ -22,11 +23,15 @@ const MainContent = styled.div`
 `;
 
 function App() {
+  const location = useLocation();
   return (
     <AuthProvider>
       <div>
         <Navbar />
         <MainContent>
+          {/* A crash in one page shows a recovery screen instead of a blank
+              app; navigating elsewhere resets it (resetKey). */}
+          <ErrorBoundary resetKey={location.pathname}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
@@ -106,6 +111,7 @@ function App() {
               }
             />
           </Routes>
+          </ErrorBoundary>
         </MainContent>
       </div>
     </AuthProvider>

@@ -161,7 +161,11 @@ const ForgotPassword = () => {
       const response = await requestPasswordReset(email);
       setSuccess(t('forgotPassword.success'));
     } catch (err) {
-      setError(err.message || t('forgotPassword.genericError'));
+      if (err.status === 429) setError(t('forgotPassword.errors.tooMany'));
+      else if (err.status === 503) setError(t('forgotPassword.errors.unavailable'));
+      else if (err.status === 400) setError(t('forgotPassword.errors.invalidEmail'));
+      else if (err.status === 0) setError(t('forgotPassword.errors.network'));
+      else setError(t('forgotPassword.genericError'));
     } finally {
       setIsLoading(false);
     }

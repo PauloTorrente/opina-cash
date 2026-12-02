@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useContext, useCallback } from 'react';
+import { parsePhoneNumber } from 'react-phone-number-input';
 import { useNavigate } from 'react-router-dom';
 import AuthContext from '../../context/AuthContext';
 import styled, { keyframes, css } from 'styled-components';
@@ -333,6 +334,17 @@ const ModalText = styled.p`
   margin: 0 0 28px;
 `;
 
+const ModalSecondaryBtn = styled.button`
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: transparent;
+  color: ${C.textSub || '#566258'};
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+`;
+
 const ModalBtn = styled.button`
   width: 100%;
   padding: 15px;
@@ -370,6 +382,21 @@ const SkeletonCard = styled(SkeletonBase)`
 // educationCode: 1-5, mismo código que usa el resto de la plataforma
 // (config/graffarQuestionMap.js#EDUCACION_CODES en el backend) — un sólo
 // mapeo compartido en vez de inventar otro para este formulario.
+// Profile-page education values that map unambiguously to a code above.
+// ("Secundaria" doesn't say complete/incomplete, so it isn't guessed.)
+const EDUCATION_FROM_PROFILE = { Universidad: '1', Posgrado: '1', Primaria: '4' };
+
+const countryFromPhone = (phone, language) => {
+  try {
+    const parsed = phone ? parsePhoneNumber(phone) : null;
+    if (!parsed?.country) return '';
+    const names = new Intl.DisplayNames([language === 'pt-BR' ? 'pt-BR' : 'es'], { type: 'region' });
+    return names.of(parsed.country) || '';
+  } catch {
+    return '';
+  }
+};
+
 const EDUCATION_OPTIONS = (t) => [
   { value: '',  label: t('filtroPreliminar.fields.educationPlaceholder') },
   { value: '1', label: t('filtroPreliminar.fields.educationUniversity') },
@@ -412,7 +439,7 @@ const progressPct = (form, fields) => {
 };
 
 export default function FiltroPreliminar() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const FIELDS = getFields(t);
   const { authFetch, refreshUser } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -434,11 +461,14 @@ export default function FiltroPreliminar() {
       try {
         const res = await authFetch('/users/me');
         const d = res.data;
+        // Don't make people answer twice what they just told us on the
+        // profile page (found in the end-to-end run): country from the phone
+        // number, birth year from the age, education when it maps 1:1.
         setForm({
-          country: d.country || '',
+          country: d.country || countryFromPhone(d.phone_number, language),
           postalCode: d.postalCode || '',
-          birthYear: d.birthYear || '',
-          educationCode: d.educationCode ? String(d.educationCode) : '',
+          birthYear: d.birthYear || (Number(d.age) > 0 ? String(new Date().getFullYear() - Number(d.age)) : ''),
+          educationCode: d.educationCode ? String(d.educationCode) : (EDUCATION_FROM_PROFILE[d.educationLevel] || ''),
           occupation: d.occupation || '',
           hasChildren: d.hasChildren === true ? 'true' : d.hasChildren === false ? 'false' : '',
         });
@@ -593,6 +623,12 @@ export default function FiltroPreliminar() {
             }}>
               {offersSurgical ? t('profile.modalButtonSurgical') : t('profile.modalButton')}
             </ModalBtn>
+            {/* The next survey is optional — give a clear way out. */}
+            {offersSurgical && (
+              <ModalSecondaryBtn onClick={() => { setShowModal(false); navigate('/'); }}>
+                {t('filtroPreliminar.modalButtonLater')}
+              </ModalSecondaryBtn>
+            )}
           </ModalCard>
         </Overlay>
         );

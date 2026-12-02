@@ -9,7 +9,7 @@ import { useTranslation } from '../../i18n/LanguageContext';
 // Página mostrada logo após un envío exitoso — distinta de
 // SurveyAlreadyResponded, que es para alguien que vuelve a abrir el enlace
 // de una encuesta que ya había respondido en otra visita.
-const SurveyThankYou = () => {
+const SurveyThankYou = ({ reward, paymentPending }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [seconds, setSeconds] = useState(8);
@@ -28,8 +28,13 @@ const SurveyThankYou = () => {
           $shadow="0 8px 24px rgba(16,185,129,0.3)"
         >🎉</StateIcon>
         <StateTitle>{t('surveyForm.successTitle')}</StateTitle>
+        {Number(reward) > 0 && !paymentPending && (
+          <StateTitle style={{ fontSize: '1.6rem', marginTop: 4 }}>
+            {t('surveyForm.successReward', { amount: Number(reward).toFixed(2) })}
+          </StateTitle>
+        )}
         <StateMessage>
-          {t('surveyForm.successMessage')}
+          {paymentPending ? t('surveyForm.successPaymentPending') : t('surveyForm.successMessage')}
         </StateMessage>
         <CountdownBadge>{t('surveyAlreadyResponded.countdown', { seconds })}</CountdownBadge>
         <br />

@@ -1,41 +1,24 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import {
+  attachAxiosAuth, clearSession, getCsrfToken, refreshSession, setCsrfToken,
+} from '../services/authSession';
 
 const AuthContext = createContext();
 
-// The csrfToken cookie the backend sets is unreadable here on purpose —
-// it belongs to enova-backend.onrender.com, a different registrable domain
-// than this frontend, and document.cookie can never see another origin's
-// cookie (that's a browser boundary, not a bug we can configure around).
-// So the backend also returns the value in the login/refresh response
-// body, and we keep it in memory instead — same double-submit security
-// property (an attacker's forged request still can't produce this value),
-// but it actually works cross-origin. Module-level since this survives
-// across the app but resets on a full page reload, which is why
-// initializeUser() below re-primes it via a refresh call on mount.
-let csrfTokenMemory = null;
-export const setCsrfToken = (token) => { csrfTokenMemory = token || null; };
-export const getCsrfToken = () => csrfTokenMemory;
+// Session tokens (access token in memory, refresh token persisted, csrf
+// token in memory) live in services/authSession.js — see the long note there
+// about Safari blocking the backend's third-party cookies. Re-exported here
+// so existing `import { setCsrfToken, getCsrfToken } from AuthContext` keep
+// working.
+export { setCsrfToken, getCsrfToken };
 
-// Shared client for authenticated calls: the httpOnly accessToken/refreshToken
-// cookies set by the backend ride along automatically (withCredentials), so
-// there's no token to read out of localStorage — which is exactly the point,
-// since that's what made it readable by an XSS bug in the first place.
+// Shared client for authenticated calls: cookies ride along where the
+// browser allows them (withCredentials), and attachAxiosAuth adds the
+// Bearer/CSRF headers plus one refresh-and-retry on 401 for everyone else.
 const client = axios.create({ baseURL: API_BASE_URL, withCredentials: true });
-
-client.interceptors.request.use((config) => {
-  // SameSite=None cookies are sent cross-site, so the cookie alone doesn't
-  // rule out CSRF. Mirror the in-memory csrfToken (see above) into a header
-  // the backend checks against the claim embedded in the access token.
-  const method = config.method?.toUpperCase();
-  if (method && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
-    if (csrfTokenMemory) {
-      config.headers['X-CSRF-Token'] = csrfTokenMemory;
-    }
-  }
-  return config;
-});
+attachAxiosAuth(client);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -44,20 +27,18 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const initializeUser = async () => {
       try {
+        // If /users/me 401s and we hold a stored refresh token (Safari
+        // path), the client's interceptor refreshes and retries once.
         const userResponse = await client.get('/users/me');
         setUser(userResponse.data);
-        // A page reload wipes csrfTokenMemory (it only ever lived in JS),
-        // even though the httpOnly session cookies survived. Re-prime it
-        // so the first save/submit after a reload doesn't have to fail
-        // once before authFetch's retry-after-refresh kicks in.
-        try {
-          const refreshResponse = await client.post('/auth/refresh-token');
-          setCsrfToken(refreshResponse.data.csrfToken);
-        } catch {
-          // Non-fatal — authFetch still recovers on the first mutating call.
+        // A page reload wipes the in-memory csrf/access tokens even though
+        // the session survived. Re-prime them so the first save/submit
+        // after a reload doesn't fail once first.
+        if (!getCsrfToken()) {
+          try { await refreshSession(); } catch { /* non-fatal */ }
         }
       } catch (error) {
-        // No valid session cookie (or it expired) — stay logged out.
+        // No valid session — stay logged out.
         setUser(null);
       } finally {
         setLoading(false);
@@ -94,7 +75,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('Error calling logout endpoint:', error);
     }
-    setCsrfToken(null);
+    clearSession();
     setUser(null);
   };
 
@@ -102,8 +83,7 @@ export const AuthProvider = ({ children }) => {
   // updates the in-memory csrfToken to match the freshly issued one.
   const refreshToken = async () => {
     try {
-      const response = await client.post('/auth/refresh-token');
-      setCsrfToken(response.data.csrfToken);
+      await refreshSession();
     } catch (error) {
       await logout();
       throw error;

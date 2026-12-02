@@ -31,7 +31,7 @@ const ReminderCard = styled(motion.div)`
   transition: all 0.3s ease;
 
   &:hover {
-    background-color: #566258;
+    background-color: #1c3426;
     transform: scale(1.03);
   }
 
@@ -41,7 +41,9 @@ const ReminderCard = styled(motion.div)`
   }
 
   p {
-    color: #566258;
+    /* Was #566258 on #14251C (contrast ~2.4:1, unreadable on a phone in
+       daylight). Now ~11:1. */
+    color: #D6E2D9;
     font-size: 1rem;
     margin-top: 0.5rem;
   }
@@ -63,13 +65,48 @@ const ReminderCard = styled(motion.div)`
   }
 `;
 
+const SkipButton = styled.button`
+  margin-top: 1.25rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+`;
+
+const OptionalTag = styled.span`
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ee6b8;
+`;
+
+// The Perfilación Quirúrgica is OPTIONAL. Before, its reminder was a
+// full-screen overlay with no way to close it, shown on every visit to the
+// home page — an optional step that behaved like a mandatory one. Now it
+// says it's optional and has "Ahora no", which hides it for a few days.
+const SURGICAL_SNOOZE_KEY = 'oc_surgical_reminder_snoozed_until';
+const SNOOZE_DAYS = 3;
+
+export const isSurgicalReminderSnoozed = () => {
+  try { return Number(window.localStorage.getItem(SURGICAL_SNOOZE_KEY) || 0) > Date.now(); } catch { return false; }
+};
+const snoozeSurgicalReminder = () => {
+  try { window.localStorage.setItem(SURGICAL_SNOOZE_KEY, String(Date.now() + SNOOZE_DAYS * 86400000)); } catch { /* ignore */ }
+};
+
 // variant: 'basic' (falta teléfono/género, fase 1), 'filtroPreliminar'
 // (fase 1 completa, falta fase 2) o 'surgicalProfiling' (fase 1 y 2
 // completas, falta la Perfilación Quirúrgica / Graffar — fase 3). Ver
 // useIncompleteProfile y useSurgicalProfilingStatus.
-export default function InfoReminder({ variant = 'basic', surveyAccessToken }) {
+export default function InfoReminder({ variant = 'basic', surveyAccessToken, onDismiss }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const optional = variant === 'surgicalProfiling';
 
   const copyKey = {
     basic: { title: 'infoReminder.title', text: 'infoReminder.text' },
@@ -102,8 +139,21 @@ export default function InfoReminder({ variant = 'basic', surveyAccessToken }) {
         onClick={handleClick}
       >
         <FaGift className="icon" />
+        {optional && <OptionalTag>{t('infoReminder.optionalTag')}</OptionalTag>}
         <h3>{t(copyKey.title)}</h3>
         <p>{t(copyKey.text)}</p>
+        {optional && (
+          <SkipButton
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation(); // don't trigger the card's navigation
+              snoozeSurgicalReminder();
+              onDismiss?.();
+            }}
+          >
+            {t('infoReminder.notNow')}
+          </SkipButton>
+        )}
       </ReminderCard>
     </ReminderOverlay>
   );

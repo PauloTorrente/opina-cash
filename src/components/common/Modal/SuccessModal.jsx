@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiCheckCircle, FiClock, FiArrowRight } from 'react-icons/fi';
+import { FiCheckCircle, FiClock, FiArrowRight, FiMail } from 'react-icons/fi';
 import {
   ModalOverlay,
   ModalContent,
@@ -12,10 +12,17 @@ import {
 } from './SuccessModal.styles';
 import { useTranslation } from '../../../i18n/LanguageContext';
 
-const SuccessModal = ({ onClose }) => {
+// requiresConfirmation comes from the backend's /auth/register response:
+// true only when a confirmation email was actually sent. The copy must
+// follow it — telling users "no email needed" while login requires one
+// would lock them out.
+const SuccessModal = ({ onClose, requiresConfirmation = false, email = '' }) => {
   const { t } = useTranslation();
+  const k = requiresConfirmation ? 'successModal.confirm' : 'successModal';
   const [showButton, setShowButton] = useState(false);
-  const [countdown, setCountdown] = useState(10);
+  // In confirmation mode the important info (check your inbox) is already on
+  // screen; a 10s forced wait just made people think it froze.
+  const [countdown, setCountdown] = useState(requiresConfirmation ? 3 : 10);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -50,13 +57,19 @@ const SuccessModal = ({ onClose }) => {
         >
           {/* Ícono de correo (FiMail) comentado junto con el flujo de
               confirmación por email — ver nota en es.js/pt-BR.js. */}
-          <FiCheckCircle size={40} />
+          {requiresConfirmation ? <FiMail size={40} /> : <FiCheckCircle size={40} />}
         </IconWrapper>
 
-        <ModalTitle>{t('successModal.title')}</ModalTitle>
+        <ModalTitle>{t(`${k}.title`)}</ModalTitle>
 
         <p style={{ color: '#566258', marginBottom: '1rem' }}>
-          {t('successModal.subtitle')}
+          {t(`${k}.subtitle`)}
+          {requiresConfirmation && email && (
+            <>
+              <br />
+              <strong style={{ color: '#14251C', wordBreak: 'break-all' }}>{email}</strong>
+            </>
+          )}
         </p>
 
         <InfoCard
@@ -66,15 +79,15 @@ const SuccessModal = ({ onClose }) => {
         >
           <p>
             <FiCheckCircle color="#14B67C" size={18} />
-            <span>{t('successModal.step1')}</span>
+            <span>{t(`${k}.step1`)}</span>
           </p>
           <p>
             <FiCheckCircle color="#14B67C" size={18} />
-            <span>{t('successModal.step2')}</span>
+            <span>{t(`${k}.step2`)}</span>
           </p>
           <p>
             <FiCheckCircle color="#14B67C" size={18} />
-            <span>{t('successModal.step3')}</span>
+            <span>{t(`${k}.step3`)}</span>
           </p>
         </InfoCard>
 
@@ -99,23 +112,16 @@ const SuccessModal = ({ onClose }) => {
           </ModalButton>
         )}
 
-        {/* Dica de reenviar o email comentada junto com o fluxo de
-            confirmação — ver nota em es.js/pt-BR.js (successModal.resendHint
-            ficou vazio de propósito enquanto isso estiver desativado).
-        <motion.p
-          style={{
-            marginTop: '1.5rem',
-            fontSize: '0.8rem',
-            color: '#566258',
-            opacity: 0.7
-          }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.7 }}
-          transition={{ delay: 0.5 }}
-        >
-          {t('successModal.resendHint')}
-        </motion.p>
-        */}
+        {requiresConfirmation && (
+          <motion.p
+            style={{ marginTop: '1.5rem', fontSize: '0.8rem', color: '#566258', opacity: 0.7 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.7 }}
+            transition={{ delay: 0.5 }}
+          >
+            {t('successModal.confirm.resendHint')}
+          </motion.p>
+        )}
       </ModalContent>
     </ModalOverlay>
   );

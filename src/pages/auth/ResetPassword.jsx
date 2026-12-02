@@ -78,14 +78,18 @@ const ResetPassword = () => {
     }
 
     try {
-      const response = await resetPasswordService(token, newPassword);
-      setSuccess(response.message);
+      await resetPasswordService(token, newPassword);
+      // Translated message (the backend's text had a typo and was Spanish-only).
+      setSuccess(t('resetPassword.successRedirect'));
       // Redirigir al login después de 3 segundos
       setTimeout(() => {
         navigate('/login');
       }, 3000);
     } catch (err) {
-      setError(err.message || t('resetPassword.genericError'));
+      if (err.status === 400 && err.code === 'WEAK_PASSWORD') setError(t('resetPassword.errors.weakPassword'));
+      else if (err.status === 400) setError(t('resetPassword.errors.invalidToken'));
+      else if (err.status === 429) setError(t('resetPassword.errors.tooMany'));
+      else setError(t('resetPassword.genericError'));
     } finally {
       setIsLoading(false);
     }

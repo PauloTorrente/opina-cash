@@ -69,7 +69,11 @@ const Register = () => {
     // Verifica se há erros nos campos ou se os termos não foram aceitos
     const hasErrors = Object.values(newFieldErrors).some(error => error !== '' && error !== null);
     if (hasErrors || !acceptedTerms) {
-      setErrors([t('register.validation.formErrors')]);
+      // Say exactly what's wrong instead of a generic "fix the errors".
+      setErrors([
+        hasErrors && t('register.validation.fixFields'),
+        !acceptedTerms && t('register.validation.termsRequired'),
+      ].filter(Boolean));
       setIsLoading(false);
       return;
     }
@@ -96,7 +100,13 @@ const Register = () => {
         acceptedTerms={acceptedTerms}
         setAcceptedTerms={setAcceptedTerms}
       />
-      {showSuccessModal && <SuccessModal onClose={handleCloseModal} />}
+      {showSuccessModal && (
+        <SuccessModal
+          onClose={handleCloseModal}
+          requiresConfirmation={showSuccessModal === 'confirm'}
+          email={(formData.email || '').trim().toLowerCase()}
+        />
+      )}
     </motion.div>
   );
 };
